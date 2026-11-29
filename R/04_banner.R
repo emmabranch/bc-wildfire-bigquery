@@ -11,7 +11,7 @@ dir.create("figures", showWarnings = FALSE)
 banner <- ggplot(annual, aes(x = fire_year, y = 1, fill = log10(area_burned_ha))) +
   geom_tile(width = 1) +
   scale_fill_gradientn(
-    colours = c("#2b1d16", "#6b1f0f", "#b33a0e", "#e8681a", "#ffb347", "#ffe8a3"),
+    colours = c("#2b1d16", "#6b1f0f", "#BB1F00", "#e8681a", "#DABA06", "#ffe8a3"),
     guide = "none"
   ) +
   scale_x_continuous(expand = c(0, 0)) +

@@ -39,6 +39,15 @@ $footer-fg: $eb-paper;
   --eb-accent: #2340FF;
   --eb-accent-2: #FF6FB0;
   --eb-accent-light: #FFD23F;
+  --eb-pop: #FFD23F;
+  /* Hero and stripe roles. Defaults are the "Classic" style; each project
+     sets its own in theme.scss (see "Colour styles" in the kit README). */
+  --eb-hero-ink: #ffffff;
+  --eb-hero-accent: var(--eb-accent-light);
+  --eb-hero-btn: var(--eb-accent-light);
+  --eb-hero-btn-ink: #{$eb-ink};
+  --eb-hero-btn-shadow: #{$eb-paper};
+  --eb-stripe: var(--eb-accent);
   --eb-line: 3px solid #{$eb-ink};
   --eb-shadow: 6px 6px 0 #{$eb-ink};
   --eb-shadow-lg: 10px 10px 0 #{$eb-ink};
@@ -102,7 +111,7 @@ main p > .btn { margin: 0 0.7rem 0.7rem 0; }
 .btn-ghost:hover, .btn-ghost:focus { background: $eb-sun; color: $eb-ink; }
 
 /* ---------- Hero accent words use the project colour ---------- */
-.hero-full h1 .accent, .hero h1 .accent, .hero-title .accent, .hero-accent { color: var(--eb-accent-light); }
+.hero-full h1 .accent, .hero h1 .accent, .hero-title .accent, .hero-accent { color: var(--eb-hero-accent); }
 
 /* Full-width heroes sit just under the navbar (pages whose title block is empty) */
 main.content:has(.hero-full) { margin-top: 0 !important; padding-top: 0 !important; }
@@ -126,7 +135,7 @@ main.content:has(.hero-full) > #title-block-header { margin: 0 !important; }
   box-shadow: var(--eb-shadow-lg);
   background-color: #{$eb-ink};
   background-size: 100% 100%;
-  color: #fff;
+  color: var(--eb-hero-ink);
   overflow: hidden;
 }
 .hero-full::before {
@@ -152,7 +161,7 @@ main.content:has(.hero-full) > #title-block-header { margin: 0 !important; }
   padding: 4rem 2rem 6rem;
 }
 .hero-full h1 {
-  color: #fff;
+  color: var(--eb-hero-ink);
   font-size: clamp(2.2rem, 4.4vw, 3.6rem);
   font-weight: 800;
   line-height: 1.02;
@@ -180,8 +189,9 @@ main.content:has(.hero-full) > #title-block-header { margin: 0 !important; }
   padding: 0.2rem 0.6rem;
 }
 /* On the dark hero, button shadows are paper-coloured so they still show */
-.hero-full .btn { margin: 1rem 0.8rem 0 0; padding: 0.55rem 1.25rem; box-shadow: 4px 4px 0 #{$eb-paper}; }
-.hero-full .btn:hover, .hero-full .btn:focus { box-shadow: 2px 2px 0 #{$eb-paper}; }
+.hero-full .btn { margin: 1rem 0.8rem 0 0; padding: 0.55rem 1.25rem; box-shadow: 4px 4px 0 var(--eb-hero-btn-shadow); }
+.hero-full .btn:hover, .hero-full .btn:focus { box-shadow: 2px 2px 0 var(--eb-hero-btn-shadow); }
+.hero-full .btn-accent, .hero-full .btn-accent:hover, .hero-full .btn-accent:focus { background: var(--eb-hero-btn); color: var(--eb-hero-btn-ink); }
 .hero-full .hero-note { font-family: "Space Mono", monospace; font-size: 0.75rem; line-height: 1.5; opacity: 0.8; margin-top: 1.4rem; max-width: 52rem; }
 .hero-full .hero-note + .hero-note { margin-top: 0.4rem; }
 /* Project motif: a round paper badge in the top right of the hero.
@@ -200,7 +210,7 @@ main.content:has(.hero-full) > #title-block-header { margin: 0 !important; }
   border: var(--eb-line);
   border-radius: 50%;
   padding: 14px;
-  box-shadow: 5px 5px 0 var(--eb-accent-light);
+  box-shadow: 5px 5px 0 var(--eb-hero-accent);
   transform: rotate(-6deg);
 }
 /* Keep long headlines clear of the badge on wider screens */
@@ -208,7 +218,7 @@ main.content:has(.hero-full) > #title-block-header { margin: 0 !important; }
   .hero-full:has(.hero-motif) .hero-inner { padding-right: clamp(2rem, 12vw, 10rem); }
 }
 @media (max-width: 700px) {
-  .hero-motif { width: 64px; padding: 9px; top: 1rem; right: 1rem; box-shadow: 3px 3px 0 var(--eb-accent-light); }
+  .hero-motif { width: 64px; padding: 9px; top: 1rem; right: 1rem; box-shadow: 3px 3px 0 var(--eb-hero-accent); }
   .hero-full:has(.hero-motif) .hero-inner { padding-top: 5.5rem; }
 }
 /* The old wavy edge is retired: the frame does that job now */
@@ -224,7 +234,7 @@ main.content:has(.hero-full) > #title-block-header { margin: 0 !important; }
 .stat-box {
   background: $eb-white;
   border: var(--eb-line);
-  border-top: 10px solid var(--eb-accent);
+  border-top: 10px solid var(--eb-stripe);
   border-radius: 0;
   padding: 1rem 1.1rem;
   box-shadow: var(--eb-shadow);

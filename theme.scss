@@ -5,13 +5,20 @@
 
 /*-- scss:rules --*/
 
-/* ---------- Project colours: Ember ---------- */
+/* ---------- Project colours: Flame red, Colour block style ---------- */
 :root {
-  --eb-accent: #b33a0e;
-  --eb-accent-2: #f4a259;
-  --eb-accent-light: #ffb347;
-  --eb-hero-glow: rgba(255, 150, 60, 0.28);  /* warm light in the top right */
-  --eb-hero-shade: 20, 12, 9;                /* warm, almost black overlay */
+  --eb-accent: #BB1F00;
+  --eb-accent-2: #DABA06;
+  --eb-accent-light: #FF8E78;
+  --eb-pop: #DABA06;
+  --eb-hero-glow: rgba(255, 200, 60, 0.22);  /* warm light in the top right */
+  /* Colour block style: hero in the main colour, paper text, pop accent words and button */
+  --eb-hero-shade: 187, 31, 0;
+  --eb-hero-ink: #F3EEE3;
+  --eb-hero-accent: var(--eb-pop);
+  --eb-hero-btn: var(--eb-pop);
+  --eb-hero-btn-ink: #111111;
+  --eb-stripe: #111111;
 }
 
 /* ---------- Type ---------- */
@@ -21,13 +28,13 @@ h2 { margin-top: 2.4rem; }
 
 
 /* ---------- Hero: warm background behind the stripe image ---------- */
-.hero-full { background-color: #1c1310; }
+.hero-full { background-color: #5a0f00; }
 
-/* ---------- Stat boxes: four across, each with its own ember shade ---------- */
+/* ---------- Stat boxes: four across: ink, salmon, mustard, flame red ---------- */
 .stat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.stat-box:nth-child(2) { border-top-color: #e4572e; }
-.stat-box:nth-child(3) { border-top-color: #f4a259; }
-.stat-box:nth-child(4) { border-top-color: #7a2410; }
+.stat-box:nth-child(2) { border-top-color: #FF8E78; }
+.stat-box:nth-child(3) { border-top-color: #DABA06; }
+.stat-box:nth-child(4) { border-top-color: #BB1F00; }
 
 /* ---------- Other elements ---------- */
 .disclaimer {
@@ -35,7 +42,7 @@ h2 { margin-top: 2.4rem; }
   color: #111111;
   background: #ffffff;
   border: 2px solid #111111;
-  border-left: 8px solid #f4a259;
+  border-left: 8px solid #DABA06;
   padding: 0.8rem 1rem;
   margin: 1.75rem 0;
 }
@@ -50,7 +57,7 @@ h2 { margin-top: 2.4rem; }
 .pipe-step {
   background: #ffffff;
   border: 2px solid #111111;
-  border-top: 8px solid #b33a0e;
+  border-top: 8px solid #BB1F00;
   box-shadow: 4px 4px 0 #111111;
   padding: 0.7rem 0.8rem;
   font-size: 0.88rem;

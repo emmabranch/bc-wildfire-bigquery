@@ -103,7 +103,7 @@ large <- large |>
 
 decades <- sort(unique(large$decade))
 # Fire ramp: sunflower, tomato, ember, ink (older decades light, recent decades dark)
-fire_ramp <- c(eb_col$sunflower, eb_col$tomato, "#b33a0e", eb_col$ink)
+fire_ramp <- c(eb_col$sunflower, eb_col$tomato, "#BB1F00", eb_col$ink)
 pal <- colorFactor(colorRampPalette(fire_ramp)(length(decades)), levels = decades)
 
 comm <- distinct(communities, community, lon, lat)

@@ -38,24 +38,25 @@ eb_div <- c("#A3241A", "#E08A6E", "#F3EEE3", "#8A9BEA", "#1F33B5")
 
 # Project accents, from the kit README
 eb_projects <- list(
-  "redcap-starter-kit"         = c("#6b4c9a", "#a07cc5", "#c9b2ea"),
-  "bc-housing-indicators"      = c("#3b3fc4", "#7b80f2", "#aab0ff"),
-  "bc-fish-stock-status"       = c("#0f7f66", "#3fbf9a", "#7fe0c4"),
-  "bc-lightstation-qc"         = c("#1f5f99", "#4aa3df", "#8ccaf2"),
-  "bc-wildfire-bigquery"       = c("#b33a0e", "#f4a259", "#ffb347"),
-  "vch-climate-equity-profile" = c("#3f7d2c", "#8cc152", "#b5e08a"),
-  "ontario-claims-caribou"     = c("#94661a", "#d9a441", "#f0c674"),
-  "bc-salmon-explorer"         = c("#c2415e", "#f08aa0", "#ffb0c0"),
-  "salish-sea-whales"          = c("#8a4a72", "#cf86ae", "#f0bcd8"),
-  "bike-recall-surveillance"   = c("#6b5f00", "#e3c600", "#ffe94d"),
-  "gravel-geometry"            = c("#7a5c43", "#c19a6b", "#e2c9a6")
+  "redcap-starter-kit"         = c("#5035FF", "#FDA4A5", "#AEA2FF"),
+  "bc-housing-indicators"      = c("#006C5F", "#B8B4FD", "#00C3AC"),
+  "bc-fish-stock-status"       = c("#006F2E", "#E3B706", "#00C853"),
+  "bc-lightstation-qc"         = c("#8A5300", "#F9AD1E", "#FA9600"),
+  "bc-wildfire-bigquery"       = c("#BB1F00", "#DABA06", "#FF8E78"),
+  "vch-climate-equity-profile" = c("#006789", "#AEB7FD", "#00BAF8"),
+  "ontario-claims-caribou"     = c("#126F00", "#D0ACFD", "#21C900"),
+  "bc-salmon-explorer"         = c("#C1002D", "#FDA4A4", "#FF89A5"),
+  "salish-sea-whales"          = c("#0056D6", "#FDA4A4", "#7AAFFF"),
+  "bike-recall-surveillance"   = c("#8800F0", "#5FD505", "#D194FF"),
+  "gravel-geometry"            = c("#7E5800", "#AEB7FD", "#E5A000"),
+  "scotland-seas-indicators"   = c("#546700", "#CEADFD", "#98BA00")
 )
 
 .eb <- new.env()
 .eb$project <- NULL
 .eb$sans <- "sans"; .eb$sans_heavy <- "sans"; .eb$mono <- "mono"
 
-# accent(1) = main highlight, accent(2) = second tone, accent(3) = light tone
+# accent(1) = main colour, accent(2) = pop (contrasting colour), accent(3) = light tone
 eb_accent <- function(n = 1, project = .eb$project) {
   if (is.null(project)) return(eb_col$cobalt)
   eb_projects[[project]][n]
@@ -149,14 +150,17 @@ theme_eb <- function(base_size = 12, bg = c("paper", "white"), grid = c("y", "x"
 scale_fill_eb_cat   <- function(...) ggplot2::scale_fill_manual(values = eb_cat_fill, ...)
 scale_colour_eb_cat <- function(...) ggplot2::scale_colour_manual(values = eb_cat_line, ...)
 
-# Diverging around a midpoint (for example log2 ratio to a limit, midpoint 0)
-scale_fill_eb_div <- function(..., midpoint = 0) {
-  ggplot2::scale_fill_gradientn(colours = eb_div, values = NULL, ...,
+# Diverging around a midpoint (for example log2 ratio to a limit, midpoint 0).
+# Default: red below, blue above. reverse = TRUE gives blue below, red above
+# (the convention for temperature anomalies: blue cooler, red warmer).
+eb_div_cols <- function(reverse = FALSE) if (reverse) rev(eb_div) else eb_div
+scale_fill_eb_div <- function(..., midpoint = 0, reverse = FALSE) {
+  ggplot2::scale_fill_gradientn(colours = eb_div_cols(reverse), ...,
     rescaler = function(x, to = c(0, 1), from = range(x, na.rm = TRUE))
       scales::rescale_mid(x, to, from, midpoint))
 }
-scale_colour_eb_div <- function(..., midpoint = 0) {
-  ggplot2::scale_colour_gradientn(colours = eb_div, ...,
+scale_colour_eb_div <- function(..., midpoint = 0, reverse = FALSE) {
+  ggplot2::scale_colour_gradientn(colours = eb_div_cols(reverse), ...,
     rescaler = function(x, to = c(0, 1), from = range(x, na.rm = TRUE))
       scales::rescale_mid(x, to, from, midpoint))
 }

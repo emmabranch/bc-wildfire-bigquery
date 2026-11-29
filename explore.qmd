@@ -21,8 +21,8 @@ cause  <- read_csv("results/cause.csv", show_col_types = FALSE)
 comm   <- read_csv("results/communities.csv", show_col_types = FALSE)
 large  <- st_read("results/large_fires.geojson", quiet = TRUE) |> st_drop_geometry()
 
-ember <- "#b33a0e"
-amber <- "#f4a259"
+ember <- "#BB1F00"
+amber <- "#DABA06"
 fire_ramp <- c(eb_col$sunflower, eb_col$tomato, ember, eb_col$ink)  # same ramp as the map
 outline <- list(color = eb_col$ink, width = 0.5)
 ```
