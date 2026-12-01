@@ -384,3 +384,10 @@ main .leaflet-container { border: var(--eb-line); border-radius: 0; font-family:
 
 /* Hide the top bar and footer when printing */
 @media print { .eb-topbar, .eb-footer { display: none; } main.content { box-shadow: none; border: none; padding: 0; } }
+
+/* ---------- Header and footer bars: same size as the Source to Sea Data site ----------
+   Every site gets a 78px navbar (48px motif) with a 3px ink rule, and a slim
+   ink footer bar at least 62px tall, whatever the Bootstrap theme underneath. */
+.navbar { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; min-height: 78px; }
+.navbar-brand .navbar-logo, .navbar-logo { max-height: 48px !important; height: 48px; }
+.nav-footer { min-height: 62px; padding: 0.5rem 1rem !important; font-size: 0.85rem; align-items: center; }
