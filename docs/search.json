@@ -25,7 +25,7 @@
     "href": "about.html#other-projects",
     "title": "About",
     "section": "Other projects",
-    "text": "Other projects\n\nClimate resilience and equity profile of VCH communities: social vulnerability to heat and wildfire smoke, mapped alongside green cover\nBC fish stock status: an exploratory rapid assessment toolkit for ten BC fish stocks\nBC housing indicators: an indicator framework and scorecard for 40 BC municipalities\nBC lightstation sea temperature QC: quality-controlling CIOOS ocean data and mapping the 2014 to 2016 marine heatwave\nREDCap starter kit: a REDCap data pipeline with quality checks and reporting\nBC Salmon Explorer: an R Shiny app mapping nearly 7,000 salmon spawning streams\nMining claims and caribou ranges in Ontario: how much of Ontario’s woodland caribou range is under active mining claims\nWhales of the Salish Sea: more whales, or more watchers? An interactive story about whale sightings\n\nMore on GitHub."
+    "text": "Other projects\n\nWhales of the Salish Sea: more whales, or more watchers? A scrolling data story about whale sightings\nREDCap starter kit: a national health survey rebuilt as a REDCap project, from data dictionary to report and map\nTipping the Scales: sex differences in recorded chronic disease across Canada\nBC Salmon Explorer: an R Shiny app mapping nearly 7,000 salmon spawning streams\nBC lightstation sea temperatures: quality-controlling CIOOS ocean data and mapping the 2014 to 2016 marine heatwave\nBC fish stock status: an exploratory rapid assessment toolkit for ten BC fish stocks\nVCH climate equity profile: social vulnerability to heat and wildfire smoke, mapped alongside green cover\nBC housing indicators: an indicator framework and scorecard for 40 BC municipalities\nOntario mining claims and caribou: how much of Ontario’s woodland caribou range is under active mining claims\nState of Scotland’s Seas: an independent indicator report card for Scotland’s seas\nBike recall surveillance: which bike parts fail, and what is changing\nGravel geometry explorer: 24 gravel bikes compared and drawn to scale\n\nMore on GitHub."
   },
   {
     "objectID": "about.html#get-in-touch",
@@ -33,6 +33,76 @@
     "title": "About",
     "section": "Get in touch",
     "text": "Get in touch\n\nLinkedIn\nemma.branch@gmail.com"
+  },
+  {
+    "objectID": "analysis.html",
+    "href": "analysis.html",
+    "title": "Analysis",
+    "section": "",
+    "text": "This page tests the patterns described on the Overview with standard statistical methods from epidemiology. It uses the same BC Wildfire Service records, with fire counts from incident points and area burned from mapped perimeters. Code: R/05_analysis.R, which runs on the downloaded data and the saved BigQuery results."
+  },
+  {
+    "objectID": "analysis.html#trend-tests",
+    "href": "analysis.html#trend-tests",
+    "title": "Analysis",
+    "section": "1. Trend tests",
+    "text": "1. Trend tests\nAnnual fire counts were modelled with negative binomial regression, which allows for the extra year-to-year variation in counts. Annual area burned was modelled on the log scale, with Newey-West standard errors to allow for autocorrelation between neighbouring seasons. Each was tested two ways: as a straight-line trend over 1950 to 2025, and as a comparison of 2010 to 2025 with a 1950 to 2009 baseline.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nMeasure\nModel\nComparison\nRatio (95% CI)\n\n\n\n\nNumber of fires\nNegative binomial\nPer decade, 1950 to 2025\n0.96 (0.92 to 1.00)\n\n\nNumber of fires\nNegative binomial\n2010 to 2025 vs 1950 to 2009\n0.68 (0.55 to 0.84)\n\n\nArea burned\nLog-linear, Newey-West\nPer decade, 1950 to 2025\n1.16 (0.92 to 1.46)\n\n\nArea burned\nLog-linear, Newey-West\n2010 to 2025 vs 1950 to 2009\n5.72 (2.20 to 14.85)\n\n\n\n\n\n\nNumber of fires. Since 2010 there have been 32% fewer fires per season than in the 1950 to 2009 baseline (rate ratio 0.68, 95% CI 0.55 to 0.84). As a straight-line trend over the whole period, the change is 0.96 per decade (95% CI 0.92 to 1.00), which is not statistically significant.\nArea burned. Since 2010 the typical (geometric mean) season has burned 5.7 times as much as in the baseline (95% CI 2.2 to 14.8). As a straight-line trend the change is 1.16 per decade (95% CI 0.92 to 1.46), which is not statistically significant.\nSo the changes are concentrated in recent seasons rather than spread evenly over 76 years, which a straight line does not capture well.\n\nThe 2010 split was chosen after looking at the data, which makes the p-values optimistic. As a check, the comparison was repeated with the recent period starting in 2016 and in 2020:\n\n\n\n\n\nRecent period starts\nNumber of fires\nArea burned\n\n\n\n\n2010\n0.68 (0.55 to 0.84)\n5.72 (2.20 to 14.85)\n\n\n2016\n0.69 (0.53 to 0.90)\n7.77 (2.56 to 23.57)\n\n\n2020\n0.75 (0.54 to 1.05)\n8.50 (2.03 to 35.55)\n\n\n\n\n\nThe area result holds for every split. The fire count result is weaker with shorter recent periods, and with 2020 as the start its confidence interval includes 1."
+  },
+  {
+    "objectID": "analysis.html#excess-area-burned",
+    "href": "analysis.html#excess-area-burned",
+    "title": "Analysis",
+    "section": "2. Excess area burned",
+    "text": "2. Excess area burned\nEach season since 2010 is compared with the 1950 to 2009 baseline: the observed area burned divided by the baseline mean (observed/expected), and how many baseline seasons it exceeded. This is the same idea as excess mortality in epidemiology.\n\n\n\n\n\n\n\n\n\n\n6 of the 16 seasons since 2010 burned more than any season from 1950 to 2009: 2017, 2018, 2021, 2023, 2024, 2025.\n2023 burned 39.5 times the baseline mean.\nAdded up, the seasons from 2010 to 2025 burned about 9,000,000 hectares more than 16 baseline-average seasons would have.\n4 seasons since 2010 (2011, 2013, 2019, 2020) were below the baseline mean, so the excess comes from the large seasons."
+  },
+  {
+    "objectID": "analysis.html#sensitivity-analysis-changes-in-detection",
+    "href": "analysis.html#sensitivity-analysis-changes-in-detection",
+    "title": "Analysis",
+    "section": "3. Sensitivity analysis: changes in detection",
+    "text": "3. Sensitivity analysis: changes in detection\nDetection and reporting of small fires have changed since 1950, with more aircraft, roads, and people reporting fires. If the fall in fire counts came only from reporting, it should look different for small and large fires. The count comparison was repeated for fires of at least 1, 10, 100, and 1,000 hectares.\n\n\n\n\n\n\n\n\n\n\nFor all fires, the rate ratio is 0.68 (95% CI 0.55 to 0.84): fewer fires per season since 2010.\nFor fires of 100 ha or more it is 1.63 (1.03 to 2.59), and for fires of 1,000 ha or more it is 2.69 (1.47 to 4.94).\nSo the fall in fire numbers is in small fires. Fires of 100 ha or more have become significantly more common since 2010, and fires of 1,000 ha or more significantly more common. Some of the fall in small fires may reflect changes in detection and reporting rather than real change. This does not affect the area burned results, which are dominated by large fires."
+  },
+  {
+    "objectID": "analysis.html#fire-season-timing",
+    "href": "analysis.html#fire-season-timing",
+    "title": "Analysis",
+    "section": "4. Fire season timing",
+    "text": "4. Fire season timing\nFor each season, the ignition dates of all fires were summarised by their 5th percentile (early season), median, and 95th percentile (late season). Trends are in days per decade, with Newey-West 95% confidence intervals.\n\n\n\n\n\n\n\n\n\n\nEarly season: -0.3 days per decade (95% CI -1.4 to +0.8).\nMedian: +0.9 days per decade (95% CI -0.3 to +2.2).\nLate season: +0.6 days per decade (95% CI -0.8 to +2.0).\nSpread between early and late season: +0.9 days per decade (95% CI -0.8 to +2.6).\nNone of these trends is statistically significant. In this record, fires are not starting measurably earlier or later in the year; the change is in how much burns, not when fires start. About 0.4% of fires were left out because their ignition date was missing or outside the fire year."
+  },
+  {
+    "objectID": "analysis.html#lightning-vs-person-caused-fires",
+    "href": "analysis.html#lightning-vs-person-caused-fires",
+    "title": "Analysis",
+    "section": "5. Lightning vs person-caused fires",
+    "text": "5. Lightning vs person-caused fires\nLightning and people start similar numbers of fires, but lightning-caused fires account for most of the area burned. Here that is expressed as the risk that a single fire reaches 10,000 hectares, by cause.\n\n\n\n\n\n\n\n\n\n\n\n\nCause\nFires\nReached 10,000 ha\nRisk per 1,000 fires\nRisk ratio (95% CI)\n\n\n\n\nLightning\n74,871\n203\n2.71\n4.32 (3.12 to 5.99)\n\n\nPerson\n70,178\n44\n0.63\n1 (reference)\n\n\n\n\n\nA lightning-caused fire was 4.3 times as likely as a person-caused fire to reach 10,000 hectares (risk ratio 4.32, 95% CI 3.12 to 5.99). This is a descriptive comparison: it does not adjust for where or when fires started, or for differences in how fires of each cause are responded to. Fire size here is the final size recorded for each incident, so counts can differ slightly from those based on mapped perimeters."
+  },
+  {
+    "objectID": "analysis.html#limitations",
+    "href": "analysis.html#limitations",
+    "title": "Analysis",
+    "section": "Limitations",
+    "text": "Limitations\n\nThese analyses use the same records as the rest of the site, with the limitations listed on Methods and SQL, including changes in perimeter mapping and holdover fires counted in more than one season.\nSeasons are treated as independent apart from the Newey-West correction, and no adjustment is made for climate, fuels, or suppression policy.\nThe 1950 to 2009 baseline is a choice. The excess results would be smaller against a more recent baseline."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "BC wildfire history. Fewer fires, but more large ones and more area burned.",
+    "section": "",
+    "text": "Portfolio project · Google BigQuery · BigQuery GIS · R\n\n\n76 fire seasons of BC Wildfire Service records, loaded into Google BigQuery and analysed with SQL and BigQuery GIS. Since 2010, each season has had fewer fires than before, because there are fewer small ones. Large fires have become more common, and the total area burned each season has risen.\nExplore the data How it was built Code on GitHub\nBanner: one stripe per fire season, 1950 to 2025. Brighter stripes mean more area burned."
+  },
+  {
+    "objectID": "index.html#where-the-largest-fires-burned",
+    "href": "index.html#where-the-largest-fires-burned",
+    "title": "BC wildfire history. Fewer fires, but more large ones and more area burned.",
+    "section": "Where the largest fires burned",
+    "text": "Where the largest fires burned\nEvery fire of 10,000 hectares or more from 1950 to 2025 (255 fires), coloured by decade. Click a fire for its details, or use the layer menu (top right) to show or hide decades. Dashed circles mark 50 km around five communities used in the spatial analysis."
+  },
+  {
+    "objectID": "index.html#what-the-data-show",
+    "href": "index.html#what-the-data-show",
+    "title": "BC wildfire history. Fewer fires, but more large ones and more area burned.",
+    "section": "What the data show",
+    "text": "What the data show\n\nSince 2010, seasons have had fewer fires but burned more area. The typical season from 2010 to 2025 burned about six times as much as in 1950 to 2009, with about a third fewer fires. The fall is in small fires: fires of 100 hectares or more have become more common. See the Analysis page for the statistical tests.\n2023 was the largest season on record. About 3.86M hectares burned, nearly three times the next largest seasons, 2018 and 2017.\nLightning-caused fires account for most of the area burned. Lightning caused about half of all fires but 77% of area burned. A lightning-caused fire was about four times as likely as a person-caused fire to reach 10,000 hectares.\nArea burned is concentrated in the north. The Prince George Fire Centre accounts for over half of all area burned since 1950.\nNear two of five communities, the 2020s are already the highest decade. Within 50 km of Kamloops and of Kelowna, more land burned from 2020 to 2025 than in any earlier decade. That was not the case for Fort St. John, Prince George, or Williams Lake.\n\n\nThis is an independent portfolio project using open BC Wildfire Service data. It is not an official BC Wildfire Service product, and it is not intended for legal, planning, or insurance decisions. See Methods and SQL for data sources, cleaning steps, and limitations."
   },
   {
     "objectID": "explore.html",
@@ -60,7 +130,7 @@
     "href": "explore.html#lightning-versus-people",
     "title": "Explore the data",
     "section": "Lightning versus people",
-    "text": "Lightning versus people\nLightning and people start similar numbers of fires, but lightning fires account for most of the area burned. They tend to start in remote areas, where they can grow large before they are reached."
+    "text": "Lightning versus people\nLightning and people start similar numbers of fires, but lightning-caused fires account for most of the area burned. The Analysis page compares the risk that a fire of each cause reaches 10,000 hectares."
   },
   {
     "objectID": "explore.html#fire-near-communities",
@@ -75,27 +145,6 @@
     "title": "Explore the data",
     "section": "The 15 largest fires since 1950",
     "text": "The 15 largest fires since 1950\n\n\n\n\n\n\n\n\n\n\n\n\n\nYear\nFire\nFire number\nFire centre\nCause\nSize (ha)\n\n\n\n\n2023\n2023 Holdover G90288\nG90288\nPrince George\nLightning\n768,915\n\n\n2023\n2023 Holdover DONNIE CREEK\nG80280\nPrince George\nLightning\n619,072\n\n\n2017\nC10784\nC10784\nCariboo\nLightning\n520,885\n\n\n2024\nNogah Creek\nG90228\nPrince George\nLightning\n508,473\n\n\n2023\n2023 Holdover G90628\nG90628\nPrince George\nLightning\n477,723\n\n\n2025\nG90216\nG90216\nPrince George\nLightning\n280,461\n\n\n2023\n2023 Holdover Ekwan Tower\nG92498\nPrince George\nLightning\n275,175\n\n\n1958\nG00117\nG00117\nPrince George\nPerson\n244,026\n\n\n2017\nHanceville-Riske Creek-C50647-Chilcotin Fire Zone\nC50647\nCariboo\nLightning\n239,340\n\n\n2017\nElephant Hill\nK20637\nKamloops\nPerson\n192,016\n\n\n2023\n2023 Holdover Big Creek\nG60666\nPrince George\nLightning\n176,539\n\n\n2023\nG90207\nG90207\nPrince George\nLightning\n170,937\n\n\n1982\nR90015\nR90015\nNorthwest\nLightning\n166,698\n\n\n2018\nR92132\nR92132\nNorthwest\nLightning\n156,775\n\n\n2025\nPocket Knife Creek\nG80352\nPrince George\nLightning\n149,505\n\n\n\n\n\n“Holdover” fires started in one season, smouldered over winter, and flared up again the next year."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Fewer fires. Far more burned.",
-    "section": "",
-    "text": "Portfolio project · Google BigQuery · BigQuery GIS · R\n\n\n76 fire seasons of BC Wildfire Service records, loaded into Google BigQuery and analysed with SQL and BigQuery GIS. The number of fires each season hasn’t gone up, but the area they burn has.\nExplore the data How it was built Code on GitHub\nBanner: one stripe per fire season, 1950 to 2025. Brighter stripes mean more area burned."
-  },
-  {
-    "objectID": "index.html#where-the-largest-fires-burned",
-    "href": "index.html#where-the-largest-fires-burned",
-    "title": "Fewer fires. Far more burned.",
-    "section": "Where the largest fires burned",
-    "text": "Where the largest fires burned\nEvery fire of 10,000 hectares or more from 1950 to 2025 (255 fires), coloured by decade. Click a fire for its details, or use the layer menu (top right) to show or hide decades. Dashed circles mark 50 km around five communities used in the spatial analysis."
-  },
-  {
-    "objectID": "index.html#what-the-data-show",
-    "href": "index.html#what-the-data-show",
-    "title": "Fewer fires. Far more burned.",
-    "section": "What the data show",
-    "text": "What the data show\n\nArea burned has risen sharply while the number of fires has not. Annual fire counts since 2020 are within or below the historical range, but the average area burned each year is many times higher than in earlier decades.\n2023 was an extreme outlier. About 3.86M hectares burned, nearly three times the next largest seasons, 2018 and 2017.\nLightning drives most of the area burned. Lightning caused about half of all fires but 77% of area burned.\nArea burned is concentrated in the north. The Prince George Fire Centre accounts for over half of all area burned since 1950.\nArea burned near communities has increased. Within 50 km of Kamloops, more land burned from 2020 to 2025 than in any earlier decade.\n\n\nThis is an independent portfolio project using open BC Wildfire Service data. It is not an official BC Wildfire Service product, and it is not intended for legal, planning, or insurance decisions. See Methods and SQL for data sources, cleaning steps, and limitations."
   },
   {
     "objectID": "methods.html",
@@ -151,6 +200,6 @@
     "href": "methods.html#limitations",
     "title": "Methods and SQL",
     "section": "Limitations",
-    "text": "Limitations\n\nPerimeter mapping has changed over time. Before about 2006, few small fires were mapped, so fire counts come from incident points. Area totals are dominated by large fires, which were mapped throughout, but early totals may be slightly underestimated.\nHoldover fires. Some fires overwinter and are recorded again the next season under a new number, so some area may be counted in more than one season.\nReburns. Area that burned more than once is counted each time, including in the 50 km community totals.\nSimplified shapes. Perimeters were simplified to 50 m for analysis and 250 m for the map. That is fine for provincial summaries, but not for property-level work.\nDescriptive only. No adjustment is made for changes in detection, suppression policy, reporting, or climate."
+    "text": "Limitations\n\nPerimeter mapping has changed over time. Before about 2006, few small fires were mapped, so fire counts come from incident points. Area totals are dominated by large fires, which were mapped throughout, but early totals may be slightly underestimated.\nHoldover fires. Some fires overwinter and are recorded again the next season under a new number, so some area may be counted in more than one season.\nReburns. Area that burned more than once is counted each time, including in the 50 km community totals.\nSimplified shapes. Perimeters were simplified to 50 m for analysis and 250 m for the map. That is fine for provincial summaries, but not for property-level work.\nNo adjustment for context. No adjustment is made for changes in suppression policy or climate. The Analysis page includes a sensitivity analysis for changes in how small fires are detected and reported."
   }
 ]

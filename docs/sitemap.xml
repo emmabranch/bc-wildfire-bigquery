@@ -2,18 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://emmabranch.github.io/bc-wildfire-bigquery/about.html</loc>
-    <lastmod>2026-11-21T22:36:23.378Z</lastmod>
+    <lastmod>2026-12-02T18:45:46.297Z</lastmod>
   </url>
   <url>
-    <loc>https://emmabranch.github.io/bc-wildfire-bigquery/explore.html</loc>
-    <lastmod>2026-11-29T23:26:46.846Z</lastmod>
+    <loc>https://emmabranch.github.io/bc-wildfire-bigquery/analysis.html</loc>
+    <lastmod>2026-12-02T18:45:45.796Z</lastmod>
   </url>
   <url>
     <loc>https://emmabranch.github.io/bc-wildfire-bigquery/index.html</loc>
-    <lastmod>2026-11-29T23:26:46.844Z</lastmod>
+    <lastmod>2026-12-02T18:56:10.903Z</lastmod>
+  </url>
+  <url>
+    <loc>https://emmabranch.github.io/bc-wildfire-bigquery/explore.html</loc>
+    <lastmod>2026-12-02T18:45:46.290Z</lastmod>
   </url>
   <url>
     <loc>https://emmabranch.github.io/bc-wildfire-bigquery/methods.html</loc>
-    <lastmod>2026-11-20T00:47:16.842Z</lastmod>
+    <lastmod>2026-12-02T18:45:46.292Z</lastmod>
   </url>
 </urlset>

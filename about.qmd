@@ -24,14 +24,18 @@ I'm Emma Branch, an epidemiologist and data analyst in British Columbia, and a P
 
 ## Other projects
 
-- [Climate resilience and equity profile of VCH communities](https://emmabranch.github.io/vch-climate-equity-profile/): social vulnerability to heat and wildfire smoke, mapped alongside green cover
-- [BC fish stock status](https://emmabranch.github.io/bc-fish-stock-status/): an exploratory rapid assessment toolkit for ten BC fish stocks
-- [BC housing indicators](https://emmabranch.github.io/bc-housing-indicators/): an indicator framework and scorecard for 40 BC municipalities
-- [BC lightstation sea temperature QC](https://emmabranch.github.io/bc-lightstation-qc/): quality-controlling CIOOS ocean data and mapping the 2014 to 2016 marine heatwave
-- [REDCap starter kit](https://emmabranch.github.io/redcap-starter-kit/): a REDCap data pipeline with quality checks and reporting
+- [Whales of the Salish Sea](https://emmabranch.github.io/salish-sea-whales/): more whales, or more watchers? A scrolling data story about whale sightings
+- [REDCap starter kit](https://emmabranch.github.io/redcap-starter-kit/): a national health survey rebuilt as a REDCap project, from data dictionary to report and map
+- [Tipping the Scales](https://emmabranch.github.io/chronic-disease-sex-gaps/): sex differences in recorded chronic disease across Canada
 - [BC Salmon Explorer](https://emmabranch.shinyapps.io/bc-salmon-explorer): an R Shiny app mapping nearly 7,000 salmon spawning streams
-- [Mining claims and caribou ranges in Ontario](https://emmabranch.github.io/ontario-claims-caribou/): how much of Ontario's woodland caribou range is under active mining claims
-- [Whales of the Salish Sea](https://emmabranch.github.io/salish-sea-whales/): more whales, or more watchers? An interactive story about whale sightings
+- [BC lightstation sea temperatures](https://emmabranch.github.io/bc-lightstation-qc/): quality-controlling CIOOS ocean data and mapping the 2014 to 2016 marine heatwave
+- [BC fish stock status](https://emmabranch.github.io/bc-fish-stock-status/): an exploratory rapid assessment toolkit for ten BC fish stocks
+- [VCH climate equity profile](https://emmabranch.github.io/vch-climate-equity-profile/): social vulnerability to heat and wildfire smoke, mapped alongside green cover
+- [BC housing indicators](https://emmabranch.github.io/bc-housing-indicators/): an indicator framework and scorecard for 40 BC municipalities
+- [Ontario mining claims and caribou](https://emmabranch.github.io/ontario-claims-caribou/): how much of Ontario's woodland caribou range is under active mining claims
+- [State of Scotland's Seas](https://emmabranch.github.io/scotland-seas-indicators/): an independent indicator report card for Scotland's seas
+- [Bike recall surveillance](https://emmabranch.github.io/bike-recall-surveillance/): which bike parts fail, and what is changing
+- [Gravel geometry explorer](https://emmabranch.github.io/gravel-geometry/): 24 gravel bikes compared and drawn to scale
 
 More on [GitHub](https://github.com/emmabranch).
 

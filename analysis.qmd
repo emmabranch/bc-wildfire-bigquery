@@ -1,0 +1,224 @@
+---
+title: "Analysis"
+subtitle: "Trend tests, excess area burned, a sensitivity analysis, fire season timing, and risk by cause"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(readr)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(scales)
+source("R/theme_eb.R")   # shared chart style from the brand kit
+eb_use("bc-wildfire-bigquery")
+
+annual  <- read_csv("results/annual.csv", show_col_types = FALSE)
+trends  <- read_csv("results/analysis_trends.csv", show_col_types = FALSE)
+excess  <- read_csv("results/analysis_excess.csv", show_col_types = FALSE)
+sens    <- read_csv("results/analysis_sensitivity.csv", show_col_types = FALSE)
+season  <- read_csv("results/analysis_season.csv", show_col_types = FALSE)
+s_trend <- read_csv("results/analysis_season_trend.csv", show_col_types = FALSE)
+risk    <- read_csv("results/analysis_cause_risk.csv", show_col_types = FALSE)
+
+ember <- "#BB1F00"; amber <- "#DABA06"; salmon <- "#FF8E78"; ink <- "#111111"; grey <- "#5A544A"
+
+f2  <- function(x) formatC(x, format = "f", digits = 2)
+f1  <- function(x) formatC(x, format = "f", digits = 1)
+ci  <- function(lo, hi, f = f2) paste0(f(lo), " to ", f(hi))
+pct_change <- function(r) round(100 * (r - 1))
+tr  <- function(measure, comparison, split = NA) {
+  x <- trends |> filter(measure == !!measure, comparison == !!comparison)
+  if (is.na(split)) x |> filter(is.na(split_year)) else x |> filter(split_year == split)
+}
+cnt_dec  <- tr("Number of fires", "Per decade, 1950 to 2025")
+cnt_rec  <- tr("Number of fires", "2010 to 2025 vs 1950 to 2009")
+area_dec <- tr("Area burned", "Per decade, 1950 to 2025")
+area_rec <- tr("Area burned", "2010 to 2025 vs 1950 to 2009")
+sig <- function(x) x$lower > 1 | x$upper < 1
+```
+
+This page tests the patterns described on the Overview with standard statistical methods from epidemiology. It uses the same BC Wildfire Service records, with fire counts from incident points and area burned from mapped perimeters. Code: `R/05_analysis.R`, which runs on the downloaded data and the saved BigQuery results.
+
+## 1. Trend tests
+
+Annual fire counts were modelled with **negative binomial regression**, which allows for the extra year-to-year variation in counts. Annual area burned was modelled on the log scale, with **Newey-West standard errors** to allow for autocorrelation between neighbouring seasons. Each was tested two ways: as a straight-line trend over 1950 to 2025, and as a comparison of 2010 to 2025 with a 1950 to 2009 baseline.
+
+```{r}
+#| label: trend-plot
+#| fig-height: 4.6
+#| fig-width: 10
+#| fig-alt: "Area burned per season on a log scale, 1950 to 2025, with the geometric mean for 1950 to 2009 and for 2010 to 2025."
+gm <- annual |> mutate(period = if_else(fire_year <= 2009, "1950 to 2009", "2010 to 2025")) |>
+  group_by(period) |> summarise(gm = exp(mean(log(area_burned_ha))),
+                                x0 = min(fire_year) - 0.5, x1 = max(fire_year) + 0.5)
+ggplot(annual, aes(fire_year, area_burned_ha)) +
+  geom_col(fill = ember, colour = ink, linewidth = 0.2, width = 0.85) +
+  geom_segment(data = gm, aes(x = x0, xend = x1, y = gm, yend = gm), inherit.aes = FALSE,
+               colour = ink, linewidth = 1, linetype = "dashed") +
+  geom_text(data = gm, aes(x = x0 + 1, y = gm * 1.7, label = paste0("Geometric mean, ", period, ": ",
+                                                                   comma(round(gm, -3)), " ha")),
+            inherit.aes = FALSE, hjust = 0, size = 3.3, colour = ink) +
+  scale_y_log10("Area burned (ha, log scale)", labels = label_comma(), breaks = 10^(3:7)) +
+  scale_x_continuous(NULL, breaks = seq(1950, 2020, 10)) +
+  labs(caption = "Log scale: each gridline is ten times the one below. Dashed lines: geometric mean of each period.") +
+  theme_eb()
+```
+
+```{r}
+#| label: trend-table
+tab <- trends |> filter(is.na(split_year)) |>
+  transmute(Measure = measure, Model = model, Comparison = comparison,
+            `Ratio (95% CI)` = paste0(f2(ratio), " (", ci(lower, upper), ")"))
+knitr::kable(tab, align = "lllr")
+```
+
+- **Number of fires.** Since 2010 there have been `r abs(pct_change(cnt_rec$ratio))`% fewer fires per season than in the 1950 to 2009 baseline (rate ratio `r f2(cnt_rec$ratio)`, 95% CI `r ci(cnt_rec$lower, cnt_rec$upper)`). As a straight-line trend over the whole period, the change is `r f2(cnt_dec$ratio)` per decade (95% CI `r ci(cnt_dec$lower, cnt_dec$upper)`), which is `r if (sig(cnt_dec)) "statistically significant" else "not statistically significant"`.
+- **Area burned.** Since 2010 the typical (geometric mean) season has burned `r f1(area_rec$ratio)` times as much as in the baseline (95% CI `r ci(area_rec$lower, area_rec$upper, f1)`). As a straight-line trend the change is `r f2(area_dec$ratio)` per decade (95% CI `r ci(area_dec$lower, area_dec$upper)`), which is `r if (sig(area_dec)) "statistically significant" else "not statistically significant"`.
+- So the changes are concentrated in recent seasons rather than spread evenly over 76 years, which a straight line does not capture well.
+
+```{r}
+#| label: split-check
+sc <- trends |> filter(!is.na(split_year)) |>
+  mutate(txt = paste0(f2(ratio), " (", ci(lower, upper), ")")) |>
+  dplyr::select(split_year, measure, txt) |>
+  pivot_wider(names_from = measure, values_from = txt) |>
+  rename(`Recent period starts` = split_year)
+```
+
+The 2010 split was chosen after looking at the data, which makes the p-values optimistic. As a check, the comparison was repeated with the recent period starting in 2016 and in 2020:
+
+```{r}
+#| label: split-table
+knitr::kable(sc, align = "lrr")
+```
+
+The area result holds for every split. The fire count result is weaker with shorter recent periods, and with 2020 as the start its confidence interval includes 1.
+
+## 2. Excess area burned
+
+Each season since 2010 is compared with the 1950 to 2009 baseline: the observed area burned divided by the baseline mean (observed/expected), and how many baseline seasons it exceeded. This is the same idea as excess mortality in epidemiology.
+
+```{r}
+#| label: excess-plot
+#| fig-height: 4.6
+#| fig-width: 10
+#| fig-alt: "Area burned in each season from 2010 to 2025 compared with the 1950 to 2009 mean and the largest 1950 to 2009 season."
+base_mean <- excess$expected_ha[1]
+base_max  <- max(annual$area_burned_ha[annual$fire_year <= 2009])
+base_max_year <- annual$fire_year[annual$fire_year <= 2009][which.max(annual$area_burned_ha[annual$fire_year <= 2009])]
+ggplot(excess, aes(factor(fire_year), area_burned_ha / 1e6)) +
+  geom_col(aes(fill = above_baseline_max), colour = ink, linewidth = 0.3, width = 0.75) +
+  geom_hline(yintercept = base_mean / 1e6, colour = ink, linetype = "dashed") +
+  geom_hline(yintercept = base_max / 1e6, colour = grey, linetype = "dotted") +
+  annotate("text", x = 0.6, y = base_mean / 1e6 + 0.12, hjust = 0, size = 3.2,
+           label = sprintf("1950 to 2009 mean: %s ha", comma(round(base_mean, -3)))) +
+  annotate("text", x = 0.6, y = base_max / 1e6 + 0.12, hjust = 0, size = 3.2, colour = grey,
+           label = sprintf("Largest season 1950 to 2009 (%d): %s ha", base_max_year, comma(round(base_max, -3)))) +
+  scale_fill_manual(NULL, values = c(`TRUE` = ember, `FALSE` = salmon),
+                    labels = c(`TRUE` = "Larger than any 1950 to 2009 season", `FALSE` = "Within the 1950 to 2009 range")) +
+  labs(x = NULL, y = "Area burned (million ha)") +
+  theme_eb() +
+  theme(legend.position = "top", legend.justification = "left")
+```
+
+- `r sum(excess$above_baseline_max)` of the `r nrow(excess)` seasons since 2010 burned more than any season from 1950 to 2009: `r paste(excess$fire_year[excess$above_baseline_max], collapse = ", ")`.
+- 2023 burned `r f1(excess$obs_exp[excess$fire_year == 2023])` times the baseline mean.
+- Added up, the seasons from 2010 to 2025 burned about `r comma(round(sum(excess$excess_ha), -5))` hectares more than 16 baseline-average seasons would have.
+- `r sum(excess$obs_exp < 1)` seasons since 2010 (`r paste(excess$fire_year[excess$obs_exp < 1], collapse = ", ")`) were below the baseline mean, so the excess comes from the large seasons.
+
+## 3. Sensitivity analysis: changes in detection
+
+Detection and reporting of small fires have changed since 1950, with more aircraft, roads, and people reporting fires. If the fall in fire counts came only from reporting, it should look different for small and large fires. The count comparison was repeated for fires of at least 1, 10, 100, and 1,000 hectares.
+
+```{r}
+#| label: sens-plot
+#| fig-height: 3.8
+#| fig-width: 9
+#| fig-alt: "Rate ratio for the number of fires in 2010 to 2025 compared with 1950 to 2009, for each minimum fire size, with 95 percent confidence intervals."
+sp <- sens |> filter(comparison == "2010 to 2025 vs 1950 to 2009") |>
+  mutate(label = factor(if_else(min_size_ha == 0, "All fires", paste0(comma(min_size_ha), " ha or more")),
+                        levels = rev(c("All fires", paste0(comma(c(1, 10, 100, 1000)), " ha or more")))))
+ggplot(sp, aes(ratio, label)) +
+  geom_vline(xintercept = 1, colour = grey) +
+  geom_errorbar(aes(xmin = lower, xmax = upper), width = 0.25, orientation = "y", colour = ink) +
+  geom_point(size = 3.4, shape = 21, fill = ember, colour = ink) +
+  geom_text(aes(label = sprintf("%s fires", comma(n_fires))), x = max(sp$upper) * 1.06, hjust = 0,
+            size = 3.2, colour = grey) +
+  scale_x_log10("Rate ratio, 2010 to 2025 vs 1950 to 2009 (log scale)",
+                expand = expansion(mult = c(0.05, 0.35))) +
+  labs(y = NULL, caption = "Points: rate ratio from negative binomial regression. Bars: 95% confidence interval. Right: number of fires, 1950 to 2025.") +
+  theme_eb(grid = "x")
+```
+
+```{r}
+#| label: sens-text
+s_all  <- sp |> filter(min_size_ha == 0)
+s_big  <- sp |> filter(min_size_ha == 1000)
+s_100  <- sp |> filter(min_size_ha == 100)
+```
+
+- For all fires, the rate ratio is `r f2(s_all$ratio)` (95% CI `r ci(s_all$lower, s_all$upper)`): fewer fires per season since 2010.
+- For fires of 100 ha or more it is `r f2(s_100$ratio)` (`r ci(s_100$lower, s_100$upper)`), and for fires of 1,000 ha or more it is `r f2(s_big$ratio)` (`r ci(s_big$lower, s_big$upper)`).
+- So the fall in fire numbers is in small fires. Fires of 100 ha or more have become `r if (s_100$lower > 1) "significantly more common" else "no less common"` since 2010, and fires of 1,000 ha or more `r if (s_big$lower > 1) "significantly more common" else "no less common"`. Some of the fall in small fires may reflect changes in detection and reporting rather than real change. This does not affect the area burned results, which are dominated by large fires.
+
+## 4. Fire season timing
+
+For each season, the ignition dates of all fires were summarised by their 5th percentile (early season), median, and 95th percentile (late season). Trends are in days per decade, with Newey-West 95% confidence intervals.
+
+```{r}
+#| label: season-plot
+#| fig-height: 4.4
+#| fig-width: 10
+#| fig-alt: "Day of year of the 5th percentile, median, and 95th percentile of ignition dates for each season, 1950 to 2025."
+sl <- season |> pivot_longer(c(p05, p50, p95), names_to = "q", values_to = "doy") |>
+  mutate(q = recode(q, p05 = "Early season (5th percentile)", p50 = "Median", p95 = "Late season (95th percentile)"),
+         q = factor(q, levels = c("Late season (95th percentile)", "Median", "Early season (5th percentile)")))
+month_breaks <- as.integer(format(as.Date(paste0("2001-", 3:10, "-01")), "%j"))
+ggplot(sl, aes(fire_year, doy, colour = q)) +
+  geom_line(linewidth = 0.8) +
+  scale_colour_manual(NULL, values = c("Late season (95th percentile)" = ember, "Median" = ink,
+                                       "Early season (5th percentile)" = amber)) +
+  scale_y_continuous(NULL, breaks = month_breaks, labels = month.abb[3:10]) +
+  scale_x_continuous(NULL, breaks = seq(1950, 2020, 10)) +
+  theme_eb() +
+  theme(legend.position = "top", legend.justification = "left")
+```
+
+```{r}
+#| label: season-text
+st <- function(m) s_trend |> filter(measure == m)
+fmt_st <- function(m) sprintf("%+.1f days per decade (95%% CI %+.1f to %+.1f)", st(m)$days_per_decade, st(m)$lower, st(m)$upper)
+any_sig <- any(s_trend$lower > 0 | s_trend$upper < 0)
+```
+
+- Early season: `r fmt_st("p05")`.
+- Median: `r fmt_st("p50")`.
+- Late season: `r fmt_st("p95")`.
+- Spread between early and late season: `r fmt_st("span")`.
+- `r if (any_sig) "At least one of these trends is statistically significant; see the figures above." else "None of these trends is statistically significant. In this record, fires are not starting measurably earlier or later in the year; the change is in how much burns, not when fires start."` About `r round(100 * (1 - sum(season$n) / sum(annual$n_fires)), 1)`% of fires were left out because their ignition date was missing or outside the fire year.
+
+## 5. Lightning vs person-caused fires
+
+Lightning and people start similar numbers of fires, but lightning-caused fires account for most of the area burned. Here that is expressed as the risk that a single fire reaches 10,000 hectares, by cause.
+
+```{r}
+#| label: risk-table
+rl <- risk |> filter(cause == "Lightning"); rp <- risk |> filter(cause == "Person")
+knitr::kable(
+  risk |> transmute(Cause = cause, Fires = comma(fires), `Reached 10,000 ha` = large,
+                    `Risk per 1,000 fires` = f2(risk_per_1000),
+                    `Risk ratio (95% CI)` = if_else(cause == "Lightning",
+                                                    paste0(f2(risk_ratio), " (", ci(lower, upper), ")"),
+                                                    "1 (reference)")),
+  align = "lrrrr")
+```
+
+A lightning-caused fire was `r f1(rl$risk_ratio)` times as likely as a person-caused fire to reach 10,000 hectares (risk ratio `r f2(rl$risk_ratio)`, 95% CI `r ci(rl$lower, rl$upper)`). This is a descriptive comparison: it does not adjust for where or when fires started, or for differences in how fires of each cause are responded to. Fire size here is the final size recorded for each incident, so counts can differ slightly from those based on mapped perimeters.
+
+## Limitations
+
+- These analyses use the same records as the rest of the site, with the limitations listed on [Methods and SQL](methods.qmd), including changes in perimeter mapping and holdover fires counted in more than one season.
+- Seasons are treated as independent apart from the Newey-West correction, and no adjustment is made for climate, fuels, or suppression policy.
+- The 1950 to 2009 baseline is a choice. The excess results would be smaller against a more recent baseline.

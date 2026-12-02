@@ -142,4 +142,4 @@ BigQuery sandbox tables expire after 60 days. The analysis was run once in BigQu
 - **Holdover fires.** Some fires overwinter and are recorded again the next season under a new number, so some area may be counted in more than one season.
 - **Reburns.** Area that burned more than once is counted each time, including in the 50 km community totals.
 - **Simplified shapes.** Perimeters were simplified to 50 m for analysis and 250 m for the map. That is fine for provincial summaries, but not for property-level work.
-- **Descriptive only.** No adjustment is made for changes in detection, suppression policy, reporting, or climate.
+- **No adjustment for context.** No adjustment is made for changes in suppression policy or climate. The [Analysis](analysis.qmd) page includes a sensitivity analysis for changes in how small fires are detected and reported.

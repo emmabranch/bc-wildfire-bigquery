@@ -89,7 +89,7 @@ The 2020s cover six seasons (2020 to 2025), and their averages are calculated ov
 
 ## Lightning versus people
 
-Lightning and people start similar numbers of fires, but lightning fires account for most of the area burned. They tend to start in remote areas, where they can grow large before they are reached.
+Lightning and people start similar numbers of fires, but lightning-caused fires account for most of the area burned. The [Analysis](analysis.qmd) page compares the risk that a fire of each cause reaches 10,000 hectares.
 
 ```{r}
 #| label: cause

@@ -41,9 +41,9 @@ mha <- function(x) paste0(number(x / 1e6, accuracy = 0.01), "M")
 
 [Portfolio project · Google BigQuery · BigQuery GIS · R]{.eyebrow}
 
-# Fewer fires. [Far more burned.]{.accent}
+# BC wildfire history. [Fewer fires, but more large ones and more area burned.]{.accent}
 
-76 fire seasons of BC Wildfire Service records, loaded into Google BigQuery and analysed with SQL and BigQuery GIS. The number of fires each season hasn't gone up, but the area they burn has.
+76 fire seasons of BC Wildfire Service records, loaded into Google BigQuery and analysed with SQL and BigQuery GIS. Since 2010, each season has had fewer fires than before, because there are fewer small ones. Large fires have become more common, and the total area burned each season has risen.
 
 [Explore the data](explore.qmd){.btn .btn-accent} [How it was built](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/bc-wildfire-bigquery){.btn .btn-ghost}
 
@@ -59,7 +59,7 @@ mha <- function(x) paste0(number(x / 1e6, accuracy = 0.01), "M")
 
 :::::
 
-:::: {.stat-row .lift}
+:::: {.stat-row .lift .column-page}
 
 ::: {.stat-box}
 [`r mha(area_2023)`]{.num}
@@ -144,11 +144,11 @@ m |>
 
 ## What the data show
 
-- **Area burned has risen sharply while the number of fires has not.** Annual fire counts since 2020 are within or below the historical range, but the average area burned each year is many times higher than in earlier decades.
-- **2023 was an extreme outlier.** About `r mha(area_2023)` hectares burned, nearly three times the next largest seasons, 2018 and 2017.
-- **Lightning drives most of the area burned.** Lightning caused about half of all fires but `r round(lightning_pct)`% of area burned.
+- **Since 2010, seasons have had fewer fires but burned more area.** The typical season from 2010 to 2025 burned about six times as much as in 1950 to 2009, with about a third fewer fires. The fall is in small fires: fires of 100 hectares or more have become more common. See the [Analysis](analysis.qmd) page for the statistical tests.
+- **2023 was the largest season on record.** About `r mha(area_2023)` hectares burned, nearly three times the next largest seasons, 2018 and 2017.
+- **Lightning-caused fires account for most of the area burned.** Lightning caused about half of all fires but `r round(lightning_pct)`% of area burned. A lightning-caused fire was about four times as likely as a person-caused fire to reach 10,000 hectares.
 - **Area burned is concentrated in the north.** The Prince George Fire Centre accounts for over half of all area burned since 1950.
-- **Area burned near communities has increased.** Within 50 km of Kamloops, more land burned from 2020 to 2025 than in any earlier decade.
+- **Near two of five communities, the 2020s are already the highest decade.** Within 50 km of Kamloops and of Kelowna, more land burned from 2020 to 2025 than in any earlier decade. That was not the case for Fort St. John, Prince George, or Williams Lake.
 
 ::: {.disclaimer}
 This is an independent portfolio project using open BC Wildfire Service data. It is not an official BC Wildfire Service product, and it is not intended for legal, planning, or insurance decisions. See [Methods and SQL](methods.qmd) for data sources, cleaning steps, and limitations.

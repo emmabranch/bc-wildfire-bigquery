@@ -4,6 +4,7 @@ project:
   render:
     - index.qmd
     - explore.qmd
+    - analysis.qmd
     - methods.qmd
     - about.qmd
   resources:
@@ -25,6 +26,8 @@ website:
         text: Overview
       - href: explore.qmd
         text: Explore
+      - href: analysis.qmd
+        text: Analysis
       - href: methods.qmd
         text: Methods and SQL
       - href: about.qmd

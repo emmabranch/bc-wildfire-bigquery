@@ -12,24 +12,26 @@ The project loads BC Wildfire Service fire incident points and fire perimeter po
 
 ## Key findings
 
-- **Area burned has risen sharply while the number of fires has not.**
-  - From 2020 to 2025, mean annual area burned was about **1.11 million ha**.
-  - That compares with about 386,000 ha in the 2010s and 31,000 ha in the 1990s.
-  - Annual counts of fires since 2020 (670 to 2,296) are within or below the historical range. The peak years, with 3,500 to 4,000 fires, were all between 1970 and 1994.
-- **2023 was an extreme outlier.**
+- **Since 2010, seasons have had fewer fires but burned more area.**
+  - From 2020 to 2025, mean annual area burned was about **1.11 million ha**, compared with about 386,000 ha in the 2010s and 31,000 ha in the 1990s.
+  - Compared with 1950 to 2009, the typical (geometric mean) season from 2010 to 2025 burned about 5.7 times as much area (95% CI 2.2 to 14.9), with 32% fewer fires (rate ratio 0.68, 95% CI 0.55 to 0.84; negative binomial regression).
+  - The fall in numbers is in small fires. Fires of 1,000 ha or more were more common after 2010 (rate ratio 2.69, 95% CI 1.47 to 4.94).
+- **2023 was the largest season on record.**
   - About **3.86 million ha** burned.
   - That is nearly three times the next largest seasons, 2018 (1.35 million ha) and 2017 (1.22 million ha).
 - **Very large fires are far more common.**
   - There were 89 fires of 10,000 ha or more in the six seasons from 2020 to 2025.
   - The whole of the 1990s had 6.
-- **Lightning drives most of the area burned.**
+- **Lightning-caused fires account for most of the area burned.**
   - Lightning caused 48% of fires but **77% of area burned**.
+  - A lightning-caused fire was 4.3 times as likely as a person-caused fire to reach 10,000 ha (95% CI 3.1 to 6.0).
   - Human-caused fires are almost as frequent (45%) but account for 23% of area burned.
 - **Area burned is concentrated in the north.**
   - Prince George Fire Centre accounts for **54%** of area burned since 1950.
   - Kamloops has the most fires (about 42,000) but under 10% of area burned.
-- **Area burned near communities has increased.**
-  - Within 50 km of Kamloops, about 109,000 ha burned in 2020 to 2025, compared with no more than about 30,000 ha in any earlier decade.
+- **Near two of five communities, the 2020s are already the highest decade.**
+  - Within 50 km of Kamloops, about 109,000 ha burned in 2020 to 2025, compared with no more than about 30,000 ha in any earlier decade. Kelowna's 2020s total is also its highest.
+  - Fort St. John, Prince George, and Williams Lake each had a higher decade earlier.
   - Williams Lake saw about 140,000 ha within 50 km in the 2010s, mostly from the 2017 fires.
 
 ![Area burned by fire centre and decade](figures/fig2_area_by_centre_decade.png)
@@ -73,6 +75,8 @@ Code: MIT licence (see [`LICENSE`](LICENSE)). Data keep their original licences,
    - The spatial query uses `ST_DWITHIN`, `ST_BUFFER`, and `ST_INTERSECTION` to measure area burned within 50 km of five communities.
 6. **Visualisation (`R/02_figures.R`):**
    - Queried BigQuery directly from R with [`bigrquery`](https://bigrquery.r-dbi.org/) and plotted with ggplot2.
+7. **Statistical analysis (`R/05_analysis.R`):**
+   - Negative binomial and log-linear (Newey-West) trend tests, excess area burned against a 1950 to 2009 baseline, a fire-size sensitivity analysis for changes in detection, fire season timing, and the risk of reaching 10,000 ha by cause. Shown on the site's Analysis page.
 
 ## Repository structure
 
@@ -82,13 +86,14 @@ bc-wildfire-bigquery/
 │   ├── 01_download_data.R     # extract from BC Data Catalogue, write CSVs
 │   ├── 02_figures.R           # query BigQuery from R, make figures
 │   ├── 03_export_results.R    # save query results to results/, so the site outlives the sandbox
-│   └── 04_banner.R            # banner stripes for the website
+│   ├── 04_banner.R            # banner stripes for the website
+│   └── 05_analysis.R          # trend tests, excess area, sensitivity analysis, season timing, risk by cause
 ├── sql/
 │   ├── 01_create_tables.sql   # build tables, GEOGRAPHY columns, quality checks
 │   └── 02_analysis.sql        # summaries by year, fire centre, cause; GIS query
 ├── results/                   # saved query results used by the website
 ├── figures/
-├── index.qmd, explore.qmd, methods.qmd, about.qmd   # website pages (Quarto)
+├── index.qmd, explore.qmd, analysis.qmd, methods.qmd, about.qmd   # website pages (Quarto)
 ├── docs/                      # rendered website, served by GitHub Pages
 └── README.md
 ```
@@ -105,7 +110,7 @@ bc-wildfire-bigquery/
 4. Run `sql/01_create_tables.sql`, then `sql/02_analysis.sql`, in the BigQuery console. Replace the project ID if yours differs.
 5. Run `R/02_figures.R`.
 6. Run `R/03_export_results.R` to save the query results to `results/`.
-7. Run `R/04_banner.R`, then `quarto render` to build the website into `docs/`.
+7. Run `R/04_banner.R` and `R/05_analysis.R`, then `quarto render` to build the website into `docs/`.
 
 Note: BigQuery sandbox tables expire after 60 days, so this repository holds the full pipeline and the saved results rather than relying on the cloud tables persisting.
 
