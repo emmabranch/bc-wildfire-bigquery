@@ -1,0 +1,118 @@
+---
+title: "Resources"
+subtitle: "Key numbers, charts, and tables from this project, free to reuse with credit"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Key numbers for reporters, computed from the same saved results as the rest
+# of the site, so they update whenever the pipeline is re-run.
+library(readr)
+library(dplyr)
+library(scales)
+
+annual <- read_csv("results/annual.csv", show_col_types = FALSE)
+cause  <- read_csv("results/cause.csv", show_col_types = FALSE)
+trends <- read_csv("results/analysis_trends.csv", show_col_types = FALSE)
+excess <- read_csv("results/analysis_excess.csv", show_col_types = FALSE)
+risk   <- read_csv("results/analysis_cause_risk.csv", show_col_types = FALSE)
+
+f1  <- function(x) formatC(x, format = "f", digits = 1)
+mha <- function(x) paste0(number(x / 1e6, accuracy = 0.01), " million")
+first_yr <- min(annual$fire_year); last_yr <- max(annual$fire_year)
+
+# Record season, and the largest season before it
+top      <- slice_max(annual, area_burned_ha, n = 1)
+prev_max <- max(annual$area_burned_ha[annual$fire_year < top$fire_year])
+
+# Large fires (10,000 ha or more): since 2020 vs the 1990s
+large_2020s <- sum(annual$n_large_fires[annual$fire_year >= 2020])
+large_1990s <- sum(annual$n_large_fires[annual$fire_year %in% 1990:1999])
+
+# Trend tests: 2010 to 2025 vs 1950 to 2009 (main comparison, no split-year variant)
+pick <- function(m) filter(trends, measure == m, comparison == "2010 to 2025 vs 1950 to 2009", is.na(split_year))
+cnt  <- pick("Number of fires"); area <- pick("Area burned")
+
+# Seasons since 2010 that burned more than any season from 1950 to 2009
+n_above   <- sum(excess$above_baseline_max)
+yrs_above <- paste(excess$fire_year[excess$above_baseline_max], collapse = ", ")
+
+# Cause
+light   <- filter(cause, cause == "Lightning")
+risk_lt <- filter(risk, cause == "Lightning")
+```
+
+Everything on this page comes from the same analysis as the rest of the site, using BC Wildfire Service records for `r first_yr` to `r last_yr`. Please quote the period with any figure. These are historical records, not live fire information: for current fires, see the [BC Wildfire Service](https://www2.gov.bc.ca/gov/content/safety/wildfire-status).
+
+## Key numbers
+
+- **`r top$fire_year` was the largest season on record**, with about `r mha(top$area_burned_ha)` hectares burned, `r f1(top$area_burned_ha / prev_max)` times the largest earlier season.
+- **`r large_2020s` fires reached 10,000 hectares or more from 2020 to `r last_yr`**, compared with `r large_1990s` in the whole of the 1990s.
+- **`r n_above` seasons since 2010 burned more area than any season from 1950 to 2009:** `r yrs_above`.
+- **Seasons now have fewer fires but more area burned.** From 2010 to 2025, seasons had `r round(100 * (1 - cnt$ratio))`% fewer fires than from 1950 to 2009 (rate ratio `r formatC(cnt$ratio, format = "f", digits = 2)`, 95% confidence interval `r formatC(cnt$lower, format = "f", digits = 2)` to `r formatC(cnt$upper, format = "f", digits = 2)`), while the typical season burned `r f1(area$ratio)` times as much area (geometric mean ratio, 95% confidence interval `r f1(area$lower)` to `r f1(area$upper)`).
+- **Lightning caused `r round(light$pct_fires)`% of fires but `r round(light$pct_area)`% of the area burned.** A lightning-caused fire was `r f1(risk_lt$risk_ratio)` times as likely as a person-caused fire to reach 10,000 hectares (95% confidence interval `r f1(risk_lt$lower)` to `r f1(risk_lt$upper)`).
+
+## Charts
+
+High-resolution PNG files.
+
+- [Fires and area burned each season](figures/fig1_annual_fires_area.png){download="bc_wildfire_annual_fires_area.png"}
+- [Area burned by fire centre and decade](figures/fig2_area_by_centre_decade.png){download="bc_wildfire_area_by_centre_decade.png"}
+
+For every fire of 10,000 hectares or more on a map, see the [Overview](index.qmd). To filter by year, cause, or fire centre, see [Explore](explore.qmd).
+
+## Tables
+
+CSV files from the BigQuery and R analysis.
+
+- [Fires, area burned, and large fires by season](results/annual.csv){download="bc_wildfire_annual.csv"}
+- [Fires and area burned by cause](results/cause.csv){download="bc_wildfire_by_cause.csv"}
+- [Area burned by fire centre and decade](results/centre_decade.csv){download="bc_wildfire_by_centre_decade.csv"}
+- [Fires and area burned within 50 km of five communities, by decade](results/communities.csv){download="bc_wildfire_communities.csv"}: Fort St. John, Kamloops, Kelowna, Prince George, and Williams Lake
+- [Large fire perimeters, 10,000 ha or more (GeoJSON)](results/large_fires.geojson){download="bc_wildfire_large_fires.geojson"}: simplified shapes for mapping, not for measuring area
+
+The trend tests, excess area, and sensitivity results behind the [Analysis](analysis.qmd) page are in the [`results`](https://github.com/emmabranch/bc-wildfire-bigquery/tree/main/results) folder on GitHub.
+
+## Terms in plain words
+
+Fire season
+: All fires recorded with an ignition in that calendar year.
+
+Area burned
+: The area inside each fire's mapped perimeter. Perimeters can include unburned patches, so this is the area affected, not every hectare that burned.
+
+Large fire
+: A fire of 10,000 hectares (100 km²) or more. That is a little smaller than the City of Vancouver, which is about 115 km².
+
+Fire centre
+: One of the BC Wildfire Service's six regional centres: Cariboo, Coastal, Kamloops, Northwest, Prince George, and Southeast.
+
+Cause
+: Lightning or person-caused, as recorded by the BC Wildfire Service. Person-caused includes everything from campfires to equipment and is not the same as arson.
+
+Geometric mean ratio
+: A way of comparing typical seasons that isn't dominated by one extreme year such as 2023. A ratio of 2 means the typical season burned twice as much area.
+
+Confidence interval
+: The range of values consistent with the data. When a 95% confidence interval for a ratio does not include 1, the difference is statistically significant at the 5% level.
+
+## Things to keep in mind
+
+- **Record keeping has changed.** Before about 2006 few small fires had mapped perimeters, so early area totals may be slightly low. Fire counts come from incident records for all years.
+- **Fewer fires is mostly fewer small fires.** Detection and reporting of small fires have changed since 1950; the [Analysis](analysis.qmd) page tests how much this matters.
+- **This project describes what happened, not why.** It does not test causes such as climate, forest management, or fire suppression.
+
+## Reusing this material
+
+- **Charts and tables** on this page: free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "Emma Branch, Source to Sea Data".
+- **Underlying data:** BC Wildfire Service fire incident locations and fire perimeters, from the BC Data Catalogue. Contains information licensed under the Open Government Licence – British Columbia.
+- **Code:** MIT licence, on [GitHub](https://github.com/emmabranch/bc-wildfire-bigquery).
+
+**Suggested citation:** Branch, E. (2026). *BC wildfire history, `r first_yr` to `r last_yr`.* Source to Sea Data. https://emmabranch.github.io/bc-wildfire-bigquery/
+
+## Questions or specific numbers
+
+If you need a figure for a particular region, community, or period, or want to check how something was calculated, email [hello@sourcetoseadata.ca](mailto:hello@sourcetoseadata.ca).
+
+This is an independent project. It is not an official BC Wildfire Service product and is not affiliated with or endorsed by the Government of British Columbia.

@@ -35,6 +35,125 @@
     "text": "Get in touch\n\nLinkedIn\nemma.branch@gmail.com"
   },
   {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "Everything on this page comes from the same analysis as the rest of the site, using BC Wildfire Service records for 1950 to 2025. Please quote the period with any figure. These are historical records, not live fire information: for current fires, see the BC Wildfire Service."
+  },
+  {
+    "objectID": "resources.html#key-numbers",
+    "href": "resources.html#key-numbers",
+    "title": "Resources",
+    "section": "Key numbers",
+    "text": "Key numbers\n\n2023 was the largest season on record, with about 3.86 million hectares burned, 2.9 times the largest earlier season.\n89 fires reached 10,000 hectares or more from 2020 to 2025, compared with 6 in the whole of the 1990s.\n6 seasons since 2010 burned more area than any season from 1950 to 2009: 2017, 2018, 2021, 2023, 2024, 2025.\nSeasons now have fewer fires but more area burned. From 2010 to 2025, seasons had 32% fewer fires than from 1950 to 2009 (rate ratio 0.68, 95% confidence interval 0.55 to 0.84), while the typical season burned 5.7 times as much area (geometric mean ratio, 95% confidence interval 2.2 to 14.8).\nLightning caused 48% of fires but 77% of the area burned. A lightning-caused fire was 4.3 times as likely as a person-caused fire to reach 10,000 hectares (95% confidence interval 3.1 to 6.0)."
+  },
+  {
+    "objectID": "resources.html#charts",
+    "href": "resources.html#charts",
+    "title": "Resources",
+    "section": "Charts",
+    "text": "Charts\nHigh-resolution PNG files.\n\nFires and area burned each season\nArea burned by fire centre and decade\n\nFor every fire of 10,000 hectares or more on a map, see the Overview. To filter by year, cause, or fire centre, see Explore."
+  },
+  {
+    "objectID": "resources.html#tables",
+    "href": "resources.html#tables",
+    "title": "Resources",
+    "section": "Tables",
+    "text": "Tables\nCSV files from the BigQuery and R analysis.\n\nFires, area burned, and large fires by season\nFires and area burned by cause\nArea burned by fire centre and decade\nFires and area burned within 50 km of five communities, by decade: Fort St. John, Kamloops, Kelowna, Prince George, and Williams Lake\nLarge fire perimeters, 10,000 ha or more (GeoJSON): simplified shapes for mapping, not for measuring area\n\nThe trend tests, excess area, and sensitivity results behind the Analysis page are in the results folder on GitHub."
+  },
+  {
+    "objectID": "resources.html#terms-in-plain-words",
+    "href": "resources.html#terms-in-plain-words",
+    "title": "Resources",
+    "section": "Terms in plain words",
+    "text": "Terms in plain words\n\nFire season\n\nAll fires recorded with an ignition in that calendar year.\n\nArea burned\n\nThe area inside each fire’s mapped perimeter. Perimeters can include unburned patches, so this is the area affected, not every hectare that burned.\n\nLarge fire\n\nA fire of 10,000 hectares (100 km²) or more. That is a little smaller than the City of Vancouver, which is about 115 km².\n\nFire centre\n\nOne of the BC Wildfire Service’s six regional centres: Cariboo, Coastal, Kamloops, Northwest, Prince George, and Southeast.\n\nCause\n\nLightning or person-caused, as recorded by the BC Wildfire Service. Person-caused includes everything from campfires to equipment and is not the same as arson.\n\nGeometric mean ratio\n\nA way of comparing typical seasons that isn’t dominated by one extreme year such as 2023. A ratio of 2 means the typical season burned twice as much area.\n\nConfidence interval\n\nThe range of values consistent with the data. When a 95% confidence interval for a ratio does not include 1, the difference is statistically significant at the 5% level."
+  },
+  {
+    "objectID": "resources.html#things-to-keep-in-mind",
+    "href": "resources.html#things-to-keep-in-mind",
+    "title": "Resources",
+    "section": "Things to keep in mind",
+    "text": "Things to keep in mind\n\nRecord keeping has changed. Before about 2006 few small fires had mapped perimeters, so early area totals may be slightly low. Fire counts come from incident records for all years.\nFewer fires is mostly fewer small fires. Detection and reporting of small fires have changed since 1950; the Analysis page tests how much this matters.\nThis project describes what happened, not why. It does not test causes such as climate, forest management, or fire suppression."
+  },
+  {
+    "objectID": "resources.html#reusing-this-material",
+    "href": "resources.html#reusing-this-material",
+    "title": "Resources",
+    "section": "Reusing this material",
+    "text": "Reusing this material\n\nCharts and tables on this page: free to reuse under CC BY 4.0. Please credit “Emma Branch, Source to Sea Data”.\nUnderlying data: BC Wildfire Service fire incident locations and fire perimeters, from the BC Data Catalogue. Contains information licensed under the Open Government Licence – British Columbia.\nCode: MIT licence, on GitHub.\n\nSuggested citation: Branch, E. (2026). BC wildfire history, 1950 to 2025. Source to Sea Data. https://emmabranch.github.io/bc-wildfire-bigquery/"
+  },
+  {
+    "objectID": "resources.html#questions-or-specific-numbers",
+    "href": "resources.html#questions-or-specific-numbers",
+    "title": "Resources",
+    "section": "Questions or specific numbers",
+    "text": "Questions or specific numbers\nIf you need a figure for a particular region, community, or period, or want to check how something was calculated, email hello@sourcetoseadata.ca.\nThis is an independent project. It is not an official BC Wildfire Service product and is not affiliated with or endorsed by the Government of British Columbia."
+  },
+  {
+    "objectID": "explore.html",
+    "href": "explore.html",
+    "title": "Explore the data",
+    "section": "",
+    "text": "The top panel shows area burned and the bottom panel shows the number of fires. Recent seasons stand out in the top panel but not in the bottom one."
+  },
+  {
+    "objectID": "explore.html#fire-seasons-year-by-year",
+    "href": "explore.html#fire-seasons-year-by-year",
+    "title": "Explore the data",
+    "section": "",
+    "text": "The top panel shows area burned and the bottom panel shows the number of fires. Recent seasons stand out in the top panel but not in the bottom one."
+  },
+  {
+    "objectID": "explore.html#where-area-burned-has-grown",
+    "href": "explore.html#where-area-burned-has-grown",
+    "title": "Explore the data",
+    "section": "Where area burned has grown",
+    "text": "Where area burned has grown\nMean area burned per season, by fire centre and decade. The colour scale is logarithmic, so each step is ten times larger than the last. Hover for the actual values.\n\n\n\n\n\n\nThe 2020s cover six seasons (2020 to 2025), and their averages are calculated over six seasons, not ten."
+  },
+  {
+    "objectID": "explore.html#lightning-versus-people",
+    "href": "explore.html#lightning-versus-people",
+    "title": "Explore the data",
+    "section": "Lightning versus people",
+    "text": "Lightning versus people\nLightning and people start similar numbers of fires, but lightning-caused fires account for most of the area burned. The Analysis page compares the risk that a fire of each cause reaches 10,000 hectares."
+  },
+  {
+    "objectID": "explore.html#fire-near-communities",
+    "href": "explore.html#fire-near-communities",
+    "title": "Explore the data",
+    "section": "Fire near communities",
+    "text": "Fire near communities\nTotal area burned within 50 km of five BC communities, by decade. BigQuery GIS clipped each fire perimeter to a 50 km buffer around each community, so only the nearby burned area is counted. The 2020s total covers six seasons only.\n\n\n\n\n\n\nAreas that burned more than once are counted each time."
+  },
+  {
+    "objectID": "explore.html#the-15-largest-fires-since-1950",
+    "href": "explore.html#the-15-largest-fires-since-1950",
+    "title": "Explore the data",
+    "section": "The 15 largest fires since 1950",
+    "text": "The 15 largest fires since 1950\n\n\n\n\n\n\n\n\n\n\n\n\n\nYear\nFire\nFire number\nFire centre\nCause\nSize (ha)\n\n\n\n\n2023\n2023 Holdover G90288\nG90288\nPrince George\nLightning\n768,915\n\n\n2023\n2023 Holdover DONNIE CREEK\nG80280\nPrince George\nLightning\n619,072\n\n\n2017\nC10784\nC10784\nCariboo\nLightning\n520,885\n\n\n2024\nNogah Creek\nG90228\nPrince George\nLightning\n508,473\n\n\n2023\n2023 Holdover G90628\nG90628\nPrince George\nLightning\n477,723\n\n\n2025\nG90216\nG90216\nPrince George\nLightning\n280,461\n\n\n2023\n2023 Holdover Ekwan Tower\nG92498\nPrince George\nLightning\n275,175\n\n\n1958\nG00117\nG00117\nPrince George\nPerson\n244,026\n\n\n2017\nHanceville-Riske Creek-C50647-Chilcotin Fire Zone\nC50647\nCariboo\nLightning\n239,340\n\n\n2017\nElephant Hill\nK20637\nKamloops\nPerson\n192,016\n\n\n2023\n2023 Holdover Big Creek\nG60666\nPrince George\nLightning\n176,539\n\n\n2023\nG90207\nG90207\nPrince George\nLightning\n170,937\n\n\n1982\nR90015\nR90015\nNorthwest\nLightning\n166,698\n\n\n2018\nR92132\nR92132\nNorthwest\nLightning\n156,775\n\n\n2025\nPocket Knife Creek\nG80352\nPrince George\nLightning\n149,505\n\n\n\n\n\n“Holdover” fires started in one season, smouldered over winter, and flared up again the next year."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "BC wildfire history. Fewer fires, but more large ones and more area burned.",
+    "section": "",
+    "text": "Portfolio project · Google BigQuery · BigQuery GIS · R\n\n\n76 fire seasons of BC Wildfire Service records, loaded into Google BigQuery and analysed with SQL and BigQuery GIS. Since 2010, each season has had fewer fires than before, because there are fewer small ones. Large fires have become more common, and the total area burned each season has risen.\nExplore the data How it was built Code on GitHub\nBanner: one stripe per fire season, 1950 to 2025. Brighter stripes mean more area burned."
+  },
+  {
+    "objectID": "index.html#where-the-largest-fires-burned",
+    "href": "index.html#where-the-largest-fires-burned",
+    "title": "BC wildfire history. Fewer fires, but more large ones and more area burned.",
+    "section": "Where the largest fires burned",
+    "text": "Where the largest fires burned\nEvery fire of 10,000 hectares or more from 1950 to 2025 (255 fires), coloured by decade. Click a fire for its details, or use the layer menu (top right) to show or hide decades. Dashed circles mark 50 km around five communities used in the spatial analysis."
+  },
+  {
+    "objectID": "index.html#what-the-data-show",
+    "href": "index.html#what-the-data-show",
+    "title": "BC wildfire history. Fewer fires, but more large ones and more area burned.",
+    "section": "What the data show",
+    "text": "What the data show\n\nSince 2010, seasons have had fewer fires but burned more area. The typical season from 2010 to 2025 burned about six times as much as in 1950 to 2009, with about a third fewer fires. The fall is in small fires: fires of 100 hectares or more have become more common. See the Analysis page for the statistical tests.\n2023 was the largest season on record. About 3.86M hectares burned, nearly three times the next largest seasons, 2018 and 2017.\nLightning-caused fires account for most of the area burned. Lightning caused about half of all fires but 77% of area burned. A lightning-caused fire was about four times as likely as a person-caused fire to reach 10,000 hectares.\nArea burned is concentrated in the north. The Prince George Fire Centre accounts for over half of all area burned since 1950.\nNear two of five communities, the 2020s are already the highest decade. Within 50 km of Kamloops and of Kelowna, more land burned from 2020 to 2025 than in any earlier decade. That was not the case for Fort St. John, Prince George, or Williams Lake.\n\n\nThis is an independent portfolio project using open BC Wildfire Service data. It is not an official BC Wildfire Service product, and it is not intended for legal, planning, or insurance decisions. See Methods and SQL for data sources, cleaning steps, and limitations."
+  },
+  {
     "objectID": "analysis.html",
     "href": "analysis.html",
     "title": "Analysis",
@@ -82,69 +201,6 @@
     "title": "Analysis",
     "section": "Limitations",
     "text": "Limitations\n\nThese analyses use the same records as the rest of the site, with the limitations listed on Methods and SQL, including changes in perimeter mapping and holdover fires counted in more than one season.\nSeasons are treated as independent apart from the Newey-West correction, and no adjustment is made for climate, fuels, or suppression policy.\nThe 1950 to 2009 baseline is a choice. The excess results would be smaller against a more recent baseline."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "BC wildfire history. Fewer fires, but more large ones and more area burned.",
-    "section": "",
-    "text": "Portfolio project · Google BigQuery · BigQuery GIS · R\n\n\n76 fire seasons of BC Wildfire Service records, loaded into Google BigQuery and analysed with SQL and BigQuery GIS. Since 2010, each season has had fewer fires than before, because there are fewer small ones. Large fires have become more common, and the total area burned each season has risen.\nExplore the data How it was built Code on GitHub\nBanner: one stripe per fire season, 1950 to 2025. Brighter stripes mean more area burned."
-  },
-  {
-    "objectID": "index.html#where-the-largest-fires-burned",
-    "href": "index.html#where-the-largest-fires-burned",
-    "title": "BC wildfire history. Fewer fires, but more large ones and more area burned.",
-    "section": "Where the largest fires burned",
-    "text": "Where the largest fires burned\nEvery fire of 10,000 hectares or more from 1950 to 2025 (255 fires), coloured by decade. Click a fire for its details, or use the layer menu (top right) to show or hide decades. Dashed circles mark 50 km around five communities used in the spatial analysis."
-  },
-  {
-    "objectID": "index.html#what-the-data-show",
-    "href": "index.html#what-the-data-show",
-    "title": "BC wildfire history. Fewer fires, but more large ones and more area burned.",
-    "section": "What the data show",
-    "text": "What the data show\n\nSince 2010, seasons have had fewer fires but burned more area. The typical season from 2010 to 2025 burned about six times as much as in 1950 to 2009, with about a third fewer fires. The fall is in small fires: fires of 100 hectares or more have become more common. See the Analysis page for the statistical tests.\n2023 was the largest season on record. About 3.86M hectares burned, nearly three times the next largest seasons, 2018 and 2017.\nLightning-caused fires account for most of the area burned. Lightning caused about half of all fires but 77% of area burned. A lightning-caused fire was about four times as likely as a person-caused fire to reach 10,000 hectares.\nArea burned is concentrated in the north. The Prince George Fire Centre accounts for over half of all area burned since 1950.\nNear two of five communities, the 2020s are already the highest decade. Within 50 km of Kamloops and of Kelowna, more land burned from 2020 to 2025 than in any earlier decade. That was not the case for Fort St. John, Prince George, or Williams Lake.\n\n\nThis is an independent portfolio project using open BC Wildfire Service data. It is not an official BC Wildfire Service product, and it is not intended for legal, planning, or insurance decisions. See Methods and SQL for data sources, cleaning steps, and limitations."
-  },
-  {
-    "objectID": "explore.html",
-    "href": "explore.html",
-    "title": "Explore the data",
-    "section": "",
-    "text": "The top panel shows area burned and the bottom panel shows the number of fires. Recent seasons stand out in the top panel but not in the bottom one."
-  },
-  {
-    "objectID": "explore.html#fire-seasons-year-by-year",
-    "href": "explore.html#fire-seasons-year-by-year",
-    "title": "Explore the data",
-    "section": "",
-    "text": "The top panel shows area burned and the bottom panel shows the number of fires. Recent seasons stand out in the top panel but not in the bottom one."
-  },
-  {
-    "objectID": "explore.html#where-area-burned-has-grown",
-    "href": "explore.html#where-area-burned-has-grown",
-    "title": "Explore the data",
-    "section": "Where area burned has grown",
-    "text": "Where area burned has grown\nMean area burned per season, by fire centre and decade. The colour scale is logarithmic, so each step is ten times larger than the last. Hover for the actual values.\n\n\n\n\n\n\nThe 2020s cover six seasons (2020 to 2025), and their averages are calculated over six seasons, not ten."
-  },
-  {
-    "objectID": "explore.html#lightning-versus-people",
-    "href": "explore.html#lightning-versus-people",
-    "title": "Explore the data",
-    "section": "Lightning versus people",
-    "text": "Lightning versus people\nLightning and people start similar numbers of fires, but lightning-caused fires account for most of the area burned. The Analysis page compares the risk that a fire of each cause reaches 10,000 hectares."
-  },
-  {
-    "objectID": "explore.html#fire-near-communities",
-    "href": "explore.html#fire-near-communities",
-    "title": "Explore the data",
-    "section": "Fire near communities",
-    "text": "Fire near communities\nTotal area burned within 50 km of five BC communities, by decade. BigQuery GIS clipped each fire perimeter to a 50 km buffer around each community, so only the nearby burned area is counted. The 2020s total covers six seasons only.\n\n\n\n\n\n\nAreas that burned more than once are counted each time."
-  },
-  {
-    "objectID": "explore.html#the-15-largest-fires-since-1950",
-    "href": "explore.html#the-15-largest-fires-since-1950",
-    "title": "Explore the data",
-    "section": "The 15 largest fires since 1950",
-    "text": "The 15 largest fires since 1950\n\n\n\n\n\n\n\n\n\n\n\n\n\nYear\nFire\nFire number\nFire centre\nCause\nSize (ha)\n\n\n\n\n2023\n2023 Holdover G90288\nG90288\nPrince George\nLightning\n768,915\n\n\n2023\n2023 Holdover DONNIE CREEK\nG80280\nPrince George\nLightning\n619,072\n\n\n2017\nC10784\nC10784\nCariboo\nLightning\n520,885\n\n\n2024\nNogah Creek\nG90228\nPrince George\nLightning\n508,473\n\n\n2023\n2023 Holdover G90628\nG90628\nPrince George\nLightning\n477,723\n\n\n2025\nG90216\nG90216\nPrince George\nLightning\n280,461\n\n\n2023\n2023 Holdover Ekwan Tower\nG92498\nPrince George\nLightning\n275,175\n\n\n1958\nG00117\nG00117\nPrince George\nPerson\n244,026\n\n\n2017\nHanceville-Riske Creek-C50647-Chilcotin Fire Zone\nC50647\nCariboo\nLightning\n239,340\n\n\n2017\nElephant Hill\nK20637\nKamloops\nPerson\n192,016\n\n\n2023\n2023 Holdover Big Creek\nG60666\nPrince George\nLightning\n176,539\n\n\n2023\nG90207\nG90207\nPrince George\nLightning\n170,937\n\n\n1982\nR90015\nR90015\nNorthwest\nLightning\n166,698\n\n\n2018\nR92132\nR92132\nNorthwest\nLightning\n156,775\n\n\n2025\nPocket Knife Creek\nG80352\nPrince George\nLightning\n149,505\n\n\n\n\n\n“Holdover” fires started in one season, smouldered over winter, and flared up again the next year."
   },
   {
     "objectID": "methods.html",
