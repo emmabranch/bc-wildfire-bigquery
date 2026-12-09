@@ -165,7 +165,7 @@ s_100  <- sp |> filter(min_size_ha == 100)
 
 ## 4. Fire season timing
 
-For each season, the ignition dates of all fires were summarised by their 5th percentile (early season), median, and 95th percentile (late season). Trends are in days per decade, with Newey-West 95% confidence intervals.
+For each season, the ignition dates of all fires were summarized by their 5th percentile (early season), median, and 95th percentile (late season). Trends are in days per decade, with Newey-West 95% confidence intervals.
 
 ```{r}
 #| label: season-plot

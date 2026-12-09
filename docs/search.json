@@ -137,7 +137,7 @@
     "href": "index.html",
     "title": "BC wildfire history. Fewer fires, but more large ones and more area burned.",
     "section": "",
-    "text": "Portfolio project · Google BigQuery · BigQuery GIS · R\n\n\n76 fire seasons of BC Wildfire Service records, loaded into Google BigQuery and analysed with SQL and BigQuery GIS. Since 2010, each season has had fewer fires than before, because there are fewer small ones. Large fires have become more common, and the total area burned each season has risen.\nExplore the data How it was built Code on GitHub\nBanner: one stripe per fire season, 1950 to 2025. Brighter stripes mean more area burned."
+    "text": "Portfolio project · Google BigQuery · BigQuery GIS · R\n\n\n76 fire seasons of BC Wildfire Service records, loaded into Google BigQuery and analyzed with SQL and BigQuery GIS. Since 2010, each season has had fewer fires than before, because there are fewer small ones. Large fires have become more common, and the total area burned each season has risen.\nExplore the data How it was built Code on GitHub\nBanner: one stripe per fire season, 1950 to 2025. Brighter stripes mean more area burned."
   },
   {
     "objectID": "index.html#where-the-largest-fires-burned",
@@ -186,7 +186,7 @@
     "href": "analysis.html#fire-season-timing",
     "title": "Analysis",
     "section": "4. Fire season timing",
-    "text": "4. Fire season timing\nFor each season, the ignition dates of all fires were summarised by their 5th percentile (early season), median, and 95th percentile (late season). Trends are in days per decade, with Newey-West 95% confidence intervals.\n\n\n\n\n\n\n\n\n\n\nEarly season: -0.3 days per decade (95% CI -1.4 to +0.8).\nMedian: +0.9 days per decade (95% CI -0.3 to +2.2).\nLate season: +0.6 days per decade (95% CI -0.8 to +2.0).\nSpread between early and late season: +0.9 days per decade (95% CI -0.8 to +2.6).\nNone of these trends is statistically significant. In this record, fires are not starting measurably earlier or later in the year; the change is in how much burns, not when fires start. About 0.4% of fires were left out because their ignition date was missing or outside the fire year."
+    "text": "4. Fire season timing\nFor each season, the ignition dates of all fires were summarized by their 5th percentile (early season), median, and 95th percentile (late season). Trends are in days per decade, with Newey-West 95% confidence intervals.\n\n\n\n\n\n\n\n\n\n\nEarly season: -0.3 days per decade (95% CI -1.4 to +0.8).\nMedian: +0.9 days per decade (95% CI -0.3 to +2.2).\nLate season: +0.6 days per decade (95% CI -0.8 to +2.0).\nSpread between early and late season: +0.9 days per decade (95% CI -0.8 to +2.6).\nNone of these trends is statistically significant. In this record, fires are not starting measurably earlier or later in the year; the change is in how much burns, not when fires start. About 0.4% of fires were left out because their ignition date was missing or outside the fire year."
   },
   {
     "objectID": "analysis.html#lightning-vs-person-caused-fires",
@@ -207,14 +207,14 @@
     "href": "methods.html",
     "title": "Methods and SQL",
     "section": "",
-    "text": "1. Extract (R) Downloaded two BC Data Catalogue layers with bcdata, one fire season at a time.\n\n\n2. Prepare (R) Harmonised column types, repaired and simplified shapes, and exported CSVs with geometry as WKT text.\n\n\n3. Load (BigQuery) Uploaded both files to a BigQuery sandbox dataset, with an explicit schema for the incidents.\n\n\n4. Transform and check (SQL) Built GEOGRAPHY columns, cleaned dates, and ran data quality checks.\n\n\n5. Analyse and share (SQL, R) Summarised by year, fire centre, and cause, ran a spatial query, and pulled the results into R with bigrquery.\n\n\nAll the code is in the GitHub repository: R scripts in R/ and SQL in sql/."
+    "text": "1. Extract (R) Downloaded two BC Data Catalogue layers with bcdata, one fire season at a time.\n\n\n2. Prepare (R) Harmonised column types, repaired and simplified shapes, and exported CSVs with geometry as WKT text.\n\n\n3. Load (BigQuery) Uploaded both files to a BigQuery sandbox dataset, with an explicit schema for the incidents.\n\n\n4. Transform and check (SQL) Built GEOGRAPHY columns, cleaned dates, and ran data quality checks.\n\n\n5. Analyze and share (SQL, R) Summarized by year, fire centre, and cause, ran a spatial query, and pulled the results into R with bigrquery.\n\n\nAll the code is in the GitHub repository: R scripts in R/ and SQL in sql/."
   },
   {
     "objectID": "methods.html#the-pipeline",
     "href": "methods.html#the-pipeline",
     "title": "Methods and SQL",
     "section": "",
-    "text": "1. Extract (R) Downloaded two BC Data Catalogue layers with bcdata, one fire season at a time.\n\n\n2. Prepare (R) Harmonised column types, repaired and simplified shapes, and exported CSVs with geometry as WKT text.\n\n\n3. Load (BigQuery) Uploaded both files to a BigQuery sandbox dataset, with an explicit schema for the incidents.\n\n\n4. Transform and check (SQL) Built GEOGRAPHY columns, cleaned dates, and ran data quality checks.\n\n\n5. Analyse and share (SQL, R) Summarised by year, fire centre, and cause, ran a spatial query, and pulled the results into R with bigrquery.\n\n\nAll the code is in the GitHub repository: R scripts in R/ and SQL in sql/."
+    "text": "1. Extract (R) Downloaded two BC Data Catalogue layers with bcdata, one fire season at a time.\n\n\n2. Prepare (R) Harmonised column types, repaired and simplified shapes, and exported CSVs with geometry as WKT text.\n\n\n3. Load (BigQuery) Uploaded both files to a BigQuery sandbox dataset, with an explicit schema for the incidents.\n\n\n4. Transform and check (SQL) Built GEOGRAPHY columns, cleaned dates, and ran data quality checks.\n\n\n5. Analyze and share (SQL, R) Summarized by year, fire centre, and cause, ran a spatial query, and pulled the results into R with bigrquery.\n\n\nAll the code is in the GitHub repository: R scripts in R/ and SQL in sql/."
   },
   {
     "objectID": "methods.html#data",

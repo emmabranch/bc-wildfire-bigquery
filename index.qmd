@@ -1,5 +1,6 @@
 ---
-pagetitle: "BC wildfire history in BigQuery"
+pagetitle: "BC wildfire history"
+title-prefix: ""  # stops Quarto adding the site name to the end of the page title
 ---
 
 ```{r}
@@ -43,7 +44,7 @@ mha <- function(x) paste0(number(x / 1e6, accuracy = 0.01), "M")
 
 # BC wildfire history. [Fewer fires, but more large ones and more area burned.]{.accent}
 
-76 fire seasons of BC Wildfire Service records, loaded into Google BigQuery and analysed with SQL and BigQuery GIS. Since 2010, each season has had fewer fires than before, because there are fewer small ones. Large fires have become more common, and the total area burned each season has risen.
+76 fire seasons of BC Wildfire Service records, loaded into Google BigQuery and analyzed with SQL and BigQuery GIS. Since 2010, each season has had fewer fires than before, because there are fewer small ones. Large fires have become more common, and the total area burned each season has risen.
 
 [Explore the data](explore.qmd){.btn .btn-accent} [How it was built](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/bc-wildfire-bigquery){.btn .btn-ghost}
 

@@ -1,6 +1,6 @@
 ---
 title: "Methods and SQL"
-subtitle: "How the data were extracted, loaded into Google BigQuery, cleaned, checked, and analysed."
+subtitle: "How the data were extracted, loaded into Google BigQuery, cleaned, checked, and analyzed."
 ---
 
 ## The pipeline
@@ -28,8 +28,8 @@ Built GEOGRAPHY columns, cleaned dates, and ran data quality checks.
 ::::
 
 :::: {.pipe-step}
-**5. Analyse and share (SQL, R)**
-Summarised by year, fire centre, and cause, ran a spatial query, and pulled the results into R with `bigrquery`.
+**5. Analyze and share (SQL, R)**
+Summarized by year, fire centre, and cause, ran a spatial query, and pulled the results into R with `bigrquery`.
 ::::
 
 :::::

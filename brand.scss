@@ -300,6 +300,19 @@ body:has(> .eb-topbar) main.content {
 /* ---------- Tables, code, callouts, and details ---------- */
 main table { font-size: 0.9rem; }
 main table thead th { border-bottom: var(--eb-line) !important; font-weight: 800; }
+/* Phones: wide tables scroll inside their own box instead of pushing the page sideways */
+@media (max-width: 575.98px) {
+  main table { display: block; max-width: 100%; overflow-x: auto; }
+}
+/* Long web addresses wrap instead of running off narrow screens */
+main a { overflow-wrap: anywhere; }
+/* Wide display formulas scroll inside their own box */
+main mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+/* ---------- Navbar dropdown menus: flash sheet style ---------- */
+.navbar .dropdown-menu { background: $eb-paper; border: 2px solid #{$eb-ink}; border-radius: 0; box-shadow: 4px 4px 0 #{$eb-ink}; padding: 0.3rem 0; }
+.navbar .dropdown-item { color: $eb-ink; font-weight: 700; }
+.navbar .dropdown-item:hover, .navbar .dropdown-item:focus, .navbar .dropdown-item.active { background: var(--eb-accent-light, #{$eb-paper}); color: $eb-ink; }
 p code, li code, td code { color: $eb-ink; background: $eb-white; border: 1px solid #{$eb-ink}; padding: 0.05rem 0.3rem; }
 div.sourceCode, pre.sourceCode { border: 2px solid #{$eb-ink}; background: $eb-white; }
 .callout { border: 2px solid #{$eb-ink} !important; border-left-width: 8px !important; border-radius: 0 !important; box-shadow: 4px 4px 0 #{$eb-ink}; }

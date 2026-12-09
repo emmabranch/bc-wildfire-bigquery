@@ -8,7 +8,7 @@ An analysis of 76 fire seasons of British Columbia wildfire records (1950 to 202
 
 ## What it does
 
-The project loads BC Wildfire Service fire incident points and fire perimeter polygons into BigQuery, builds GEOGRAPHY columns, and uses SQL to summarise fire counts and area burned by year, fire centre, and cause. It also runs a spatial query measuring area burned near five BC communities.
+The project loads BC Wildfire Service fire incident points and fire perimeter polygons into BigQuery, builds GEOGRAPHY columns, and uses SQL to summarize fire counts and area burned by year, fire centre, and cause. It also runs a spatial query measuring area burned near five BC communities.
 
 ## Key findings
 
