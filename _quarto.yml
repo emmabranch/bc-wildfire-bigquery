@@ -29,10 +29,10 @@ website:
         text: Explore
       - href: analysis.qmd
         text: Analysis
+      - href: methods.qmd
+        text: Methods
       - href: resources.qmd
         text: Resources
-      - href: methods.qmd
-        text: Methods and SQL
       - href: about.qmd
         text: About
     right:

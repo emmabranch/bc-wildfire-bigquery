@@ -14,7 +14,7 @@ The project covers a full, small-scale cloud data workflow:
 - running spatial queries with BigQuery GIS
 - querying BigQuery from R to build the charts and maps on this site
 
-The [Methods and SQL](methods.qmd) page documents every step, including the problems I ran into and how I handled them.
+The [Methods](methods.qmd) page documents every step, including the problems I ran into and how I handled them.
 
 This is an independent portfolio project. It is not affiliated with or endorsed by the BC Wildfire Service or the Government of British Columbia.
 

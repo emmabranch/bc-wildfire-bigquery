@@ -219,6 +219,6 @@ A lightning-caused fire was `r f1(rl$risk_ratio)` times as likely as a person-ca
 
 ## Limitations
 
-- These analyses use the same records as the rest of the site, with the limitations listed on [Methods and SQL](methods.qmd), including changes in perimeter mapping and holdover fires counted in more than one season.
+- These analyses use the same records as the rest of the site, with the limitations listed on the [Methods](methods.qmd) page, including changes in perimeter mapping and holdover fires counted in more than one season.
 - Seasons are treated as independent apart from the Newey-West correction, and no adjustment is made for climate, fuels, or suppression policy.
 - The 1950 to 2009 baseline is a choice. The excess results would be smaller against a more recent baseline.

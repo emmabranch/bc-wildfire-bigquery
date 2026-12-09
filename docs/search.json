@@ -4,14 +4,14 @@
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "I built this project to get hands-on experience with Google BigQuery and BigQuery GIS, using a dataset I care about. My PhD research looks at wildfire smoke exposure and perinatal and infant health in British Columbia, so I wanted to understand the fire record behind the smoke.\nThe project covers a full, small-scale cloud data workflow:\n\nextracting open government data in R\nloading it into BigQuery\ncleaning and checking it with SQL\nrunning spatial queries with BigQuery GIS\nquerying BigQuery from R to build the charts and maps on this site\n\nThe Methods and SQL page documents every step, including the problems I ran into and how I handled them.\nThis is an independent portfolio project. It is not affiliated with or endorsed by the BC Wildfire Service or the Government of British Columbia."
+    "text": "I built this project to get hands-on experience with Google BigQuery and BigQuery GIS, using a dataset I care about. My PhD research looks at wildfire smoke exposure and perinatal and infant health in British Columbia, so I wanted to understand the fire record behind the smoke.\nThe project covers a full, small-scale cloud data workflow:\n\nextracting open government data in R\nloading it into BigQuery\ncleaning and checking it with SQL\nrunning spatial queries with BigQuery GIS\nquerying BigQuery from R to build the charts and maps on this site\n\nThe Methods page documents every step, including the problems I ran into and how I handled them.\nThis is an independent portfolio project. It is not affiliated with or endorsed by the BC Wildfire Service or the Government of British Columbia."
   },
   {
     "objectID": "about.html#about-this-project",
     "href": "about.html#about-this-project",
     "title": "About",
     "section": "",
-    "text": "I built this project to get hands-on experience with Google BigQuery and BigQuery GIS, using a dataset I care about. My PhD research looks at wildfire smoke exposure and perinatal and infant health in British Columbia, so I wanted to understand the fire record behind the smoke.\nThe project covers a full, small-scale cloud data workflow:\n\nextracting open government data in R\nloading it into BigQuery\ncleaning and checking it with SQL\nrunning spatial queries with BigQuery GIS\nquerying BigQuery from R to build the charts and maps on this site\n\nThe Methods and SQL page documents every step, including the problems I ran into and how I handled them.\nThis is an independent portfolio project. It is not affiliated with or endorsed by the BC Wildfire Service or the Government of British Columbia."
+    "text": "I built this project to get hands-on experience with Google BigQuery and BigQuery GIS, using a dataset I care about. My PhD research looks at wildfire smoke exposure and perinatal and infant health in British Columbia, so I wanted to understand the fire record behind the smoke.\nThe project covers a full, small-scale cloud data workflow:\n\nextracting open government data in R\nloading it into BigQuery\ncleaning and checking it with SQL\nrunning spatial queries with BigQuery GIS\nquerying BigQuery from R to build the charts and maps on this site\n\nThe Methods page documents every step, including the problems I ran into and how I handled them.\nThis is an independent portfolio project. It is not affiliated with or endorsed by the BC Wildfire Service or the Government of British Columbia."
   },
   {
     "objectID": "about.html#about-me",
@@ -200,7 +200,7 @@
     "href": "analysis.html#limitations",
     "title": "Analysis",
     "section": "Limitations",
-    "text": "Limitations\n\nThese analyses use the same records as the rest of the site, with the limitations listed on Methods and SQL, including changes in perimeter mapping and holdover fires counted in more than one season.\nSeasons are treated as independent apart from the Newey-West correction, and no adjustment is made for climate, fuels, or suppression policy.\nThe 1950 to 2009 baseline is a choice. The excess results would be smaller against a more recent baseline."
+    "text": "Limitations\n\nThese analyses use the same records as the rest of the site, with the limitations listed on the Methods page, including changes in perimeter mapping and holdover fires counted in more than one season.\nSeasons are treated as independent apart from the Newey-West correction, and no adjustment is made for climate, fuels, or suppression policy.\nThe 1950 to 2009 baseline is a choice. The excess results would be smaller against a more recent baseline."
   },
   {
     "objectID": "methods.html",
