@@ -1,0 +1,23 @@
+Type: Project
+Package: bcwildfirebigquery
+Title: BC wildfire history
+Version: 1.0.0
+Description: Packages needed to render the site. Used by the monthly build
+    check in .github/workflows/monthly-check.yml. The data pipeline scripts
+    in R/ may need more, and are run by hand.
+License: file LICENSE
+Imports:
+    dplyr,
+    ggplot2,
+    here,
+    htmltools,
+    knitr,
+    leaflet,
+    plotly,
+    ragg,
+    readr,
+    rmarkdown,
+    scales,
+    sf,
+    systemfonts,
+    tidyr

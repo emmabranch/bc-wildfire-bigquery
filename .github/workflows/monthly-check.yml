@@ -1,0 +1,57 @@
+# Monthly build check
+#
+# Once a month, on a clean machine, this rebuilds the site using current
+# versions of R, the R packages, and Quarto, and confirms every raw data source in
+# .github/data-sources.txt still responds. 
+# Every page's code is run again from the processed data in the repo
+# (the _freeze/ cache is cleared first).
+# It commits nothing and publishes nothing. If anything fails, GitHub emails
+# the repo owner and the badge in the README turns red.
+
+name: Monthly build check
+
+on:
+  schedule:
+    - cron: "0 14 3 * *"   # 3rd of each month, 14:00 UTC (6 am Pacific)
+  workflow_dispatch:         # lets the check be run by hand from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+      RENV_ACTIVATE_PROJECT: false   # use the packages installed below, not a local renv library
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true   # prebuilt Linux packages, much faster installs
+
+      # Installs the packages listed under Imports in DESCRIPTION
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          dependencies: '"hard"'
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9
+
+      # Build into a scratch folder so the published output is never touched
+      - name: Render the site
+        run: rm -rf docs _freeze && quarto render --output-dir _check
+
+      - name: Check raw data sources still respond
+        run: |
+          failed=0
+          while read -r url; do
+            case "$url" in ''|\#*) continue ;; esac
+            code=$(curl -s -o /dev/null -L --max-time 60 --retry 3 --retry-delay 20 --retry-all-errors -A "Mozilla/5.0 (build check)" -w '%{http_code}' "$url")
+            echo "$code  $url"
+            if [ "$code" -ge 400 ] || [ "$code" -eq 0 ]; then failed=1; fi
+          done < .github/data-sources.txt
+          exit $failed

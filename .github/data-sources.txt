@@ -1,0 +1,5 @@
+# Raw data sources for this project, one URL per line. The monthly check
+# confirms each one still responds, so a moved or retired source is caught
+# before anyone tries to rebuild the data. Lines starting with # are ignored.
+https://catalogue.data.gov.bc.ca/dataset/bc-wildfire-fire-incident-locations-historical
+https://catalogue.data.gov.bc.ca/dataset/bc-wildfire-fire-perimeters-historical

@@ -1,5 +1,7 @@
 # BC wildfire history in BigQuery
 
+[![Monthly build check](https://github.com/emmabranch/bc-wildfire-bigquery/actions/workflows/monthly-check.yml/badge.svg)](https://github.com/emmabranch/bc-wildfire-bigquery/actions/workflows/monthly-check.yml)
+
 An analysis of 76 fire seasons of British Columbia wildfire records (1950 to 2025) using **Google BigQuery** and **BigQuery GIS**, with results pulled into R for visualisation.
 
 **Live site:** https://emmabranch.github.io/bc-wildfire-bigquery/ · **More projects:** [github.com/emmabranch](https://github.com/emmabranch)

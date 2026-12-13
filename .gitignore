@@ -7,3 +7,6 @@ data/
 /.quarto/
 **/*.quarto_ipynb
 /.quarto/
+
+# Local copy of the monthly build check output
+_check/
