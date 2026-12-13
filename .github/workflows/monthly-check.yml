@@ -50,7 +50,7 @@ jobs:
           failed=0
           while read -r url; do
             case "$url" in ''|\#*) continue ;; esac
-            code=$(curl -s -o /dev/null -L --max-time 60 --retry 3 --retry-delay 20 --retry-all-errors -A "Mozilla/5.0 (build check)" -w '%{http_code}' "$url")
+            code=$(curl -s -o /dev/null -L --max-time 60 --retry 3 --retry-delay 20 --retry-all-errors -A "Mozilla/5.0 (build check)" -w '%{http_code}' "$url" || true)   # a connection error gives 000
             echo "$code  $url"
             if [ "$code" -ge 400 ] || [ "$code" -eq 0 ]; then failed=1; fi
           done < .github/data-sources.txt
